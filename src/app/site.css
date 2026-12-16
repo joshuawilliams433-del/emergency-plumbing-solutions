@@ -1,0 +1,2760 @@
+
+/* =========================================
+   OXFORDSHIRE PLUMBING SOLUTIONS
+   COMPLETE GLOBAL STYLESHEET
+   ========================================= */
+
+:root {
+  --navy: #062e64;
+  --navy-dark: #052653;
+  --navy-deep: #082c61;
+  --red: #f3132c;
+  --red-dark: #cf0c24;
+  --light-blue: #f3f7fc;
+  --white: #ffffff;
+  --text: #082c61;
+  --border: #dce2e9;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 85px;
+}
+
+body {
+  margin: 0;
+  background: var(--white);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+}
+
+.container {
+  width: min(1180px, calc(100% - 48px));
+  margin-inline: auto;
+}
+
+:focus-visible {
+  outline: 3px solid #239bea;
+  outline-offset: 3px;
+}
+
+/* =========================================
+   HEADER AND NAVIGATION
+   ========================================= */
+
+.header {
+  position: relative;
+  z-index: 50;
+  width: 100%;
+  height: 72px;
+  background: var(--white);
+  border-bottom: 1px solid #e9edf3;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  height: 100%;
+}
+
+.navLinks {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 2.5vw, 38px);
+  height: 100%;
+}
+
+.navLinks a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 100%;
+  color: #092858;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.navLinks a:hover,
+.navLinks a.active {
+  color: var(--red);
+}
+
+.navLinks a.active::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 13px;
+  left: 0;
+  height: 4px;
+  background: var(--red);
+}
+
+.navCall {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  gap: 12px;
+  min-height: 46px;
+  padding: 12px 22px;
+  border: 0;
+  border-radius: 50px;
+  background: var(--red);
+  color: var(--white);
+  font-size: 15px;
+  font-weight: 800;
+  white-space: nowrap;
+  transition: background 0.2s ease;
+}
+
+.navCall:hover {
+  background: var(--red-dark);
+}
+
+.mobileMenuButton {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--navy);
+}
+
+/* =========================================
+   HERO AND RED CHEVRON
+   ========================================= */
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  min-height: 510px;
+  overflow: hidden;
+  background: var(--white);
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: var(--navy);
+  clip-path: polygon(
+    0 0,
+    55.5% 0,
+    60.5% 50%,
+    55.5% 100%,
+    0 100%
+  );
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: var(--red);
+  clip-path: polygon(
+    55.5% 0,
+    56.8% 0,
+    61.8% 50%,
+    56.8% 100%,
+    55.5% 100%,
+    60.5% 50%
+  );
+  pointer-events: none;
+}
+
+.heroDark {
+  display: none;
+}
+
+.heroGrid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 58% 42%;
+  min-height: 510px;
+}
+
+.heroContent,
+.heroBrand {
+  position: relative;
+  z-index: 3;
+  min-width: 0;
+}
+
+.heroContent {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 55px 60px 50px 0;
+  color: var(--white);
+}
+
+.eyebrow {
+  margin: 0 0 9px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+  line-height: 1.5;
+}
+
+.eyebrow.light {
+  color: #d8e6f6;
+}
+
+.hero h1 {
+  margin: 14px 0 20px;
+  font-size: clamp(34px, 3.7vw, 48px);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -1px;
+}
+
+.hero h1 span {
+  color: var(--red);
+}
+
+.heroDescription {
+  max-width: 620px;
+  margin: 0;
+  color: #e5edf7;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.heroDescription strong {
+  color: #28a5ed;
+}
+
+.heroActions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 22px;
+  margin-top: 28px;
+}
+
+.primaryButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+  gap: 14px;
+  min-width: 260px;
+  min-height: 62px;
+  padding: 12px 18px;
+  border: 0;
+  border-radius: 60px;
+  background: var(--red);
+  color: var(--white);
+  text-align: left;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.primaryButton:hover {
+  background: var(--red-dark);
+  transform: translateY(-2px);
+}
+
+.primaryButton > span {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.primaryButton strong {
+  font-size: 19px;
+  line-height: 1.1;
+}
+
+.primaryButton small {
+  font-size: 11px;
+}
+
+.speak {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.circleIcon {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 3px solid var(--white);
+  border-radius: 50%;
+}
+
+/* =========================================
+   LOGO AND 24/7 CALL-OUT BANNER
+   ========================================= */
+
+.heroBrand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 35px 0 35px 65px;
+  text-align: center;
+}
+
+.companyLogo {
+  display: block;
+  width: min(100%, 420px);
+  height: auto;
+  margin: 0 auto 5px;
+  object-fit: contain;
+  transform: translateX(20px);
+}
+
+.callout {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  max-width: 100%;
+  margin-top: 10px;
+  padding: 13px 23px;
+  border: 0;
+  border-radius: 28px;
+  background: var(--red);
+  color: var(--white);
+  text-align: left;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.callout:hover {
+  background: var(--red-dark);
+  transform: translateY(-2px);
+}
+
+.calloutClock {
+  flex-shrink: 0;
+}
+
+.calloutText {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.calloutText strong {
+  font-size: 23px;
+  font-weight: 800;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.calloutTagline {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  white-space: nowrap;
+}
+
+.calloutPhone {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.calloutPhone svg {
+  flex-shrink: 0;
+}
+
+/* =========================================
+   TRUST BAR
+   ========================================= */
+
+.trustBar {
+  background: #07326b;
+  color: var(--white);
+}
+
+.trustGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  min-height: 80px;
+}
+
+.trustItem {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 15px 10px;
+  border-right: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.trustItem:first-child {
+  border-left: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.trustItem > div {
+  flex-shrink: 0;
+}
+
+.trustItem svg {
+  width: 31px;
+  height: 31px;
+}
+
+.trustItem > span {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.trustItem strong {
+  font-size: 13px;
+  line-height: 1.25;
+}
+
+.trustItem small {
+  font-size: 11px;
+  line-height: 1.3;
+  opacity: 0.85;
+}
+
+/* =========================================
+   GENERAL SECTIONS
+   ========================================= */
+
+.section {
+  padding: 45px 0;
+}
+
+.center {
+  text-align: center;
+}
+
+.sectionTitle {
+  max-width: 950px;
+  margin: 5px auto 12px;
+  font-size: clamp(25px, 3vw, 34px);
+  line-height: 1.2;
+  text-align: center;
+}
+
+.sectionIntro {
+  max-width: 1000px;
+  margin: 0 auto 26px;
+  font-size: 15px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+/* =========================================
+   SERVICES
+   ========================================= */
+
+.serviceGrid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.serviceCard {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--white);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.serviceImage {
+  width: 100%;
+  height: 165px;
+  flex-shrink: 0;
+  background-color: #e4e7eb;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.serviceCard:nth-child(1) .serviceImage {
+  background-position: center 42%;
+}
+
+.serviceCard:nth-child(2) .serviceImage {
+  background-position: center 52%;
+}
+
+.serviceCard:nth-child(3) .serviceImage {
+  background-position: center 45%;
+}
+
+.serviceCard:nth-child(4) .serviceImage {
+  background-position: center 48%;
+}
+
+.serviceCard:nth-child(5) .serviceImage {
+  background-position: center 50%;
+}
+
+.serviceBody {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 145px;
+  padding: 15px 15px 52px;
+}
+
+.serviceBody h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+  line-height: 1.3;
+}
+
+.serviceBody p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.serviceBody button {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--red);
+  color: var(--white);
+  transition: background 0.2s ease;
+}
+
+.serviceBody button:hover {
+  background: var(--red-dark);
+}
+
+@media (hover: hover) {
+  .serviceCard:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 28px rgba(6, 46, 100, 0.14);
+  }
+}
+
+/* =========================================
+   ABOUT / YOUR LOCAL BANBURY PLUMBER
+   ========================================= */
+
+.aboutGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 45px;
+}
+
+.about h2 {
+  margin: 5px 0 15px;
+  font-size: clamp(26px, 3vw, 34px);
+  line-height: 1.2;
+}
+
+.aboutIntro {
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.checkList {
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.checkList li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 11px 0;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.checkList li > span {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--red);
+  color: var(--white);
+}
+
+.vanImage {
+  position: relative;
+  min-height: 350px;
+  border-radius: 13px;
+  background:
+    var(--about-img, none) center / cover no-repeat,
+    #063169;
+}
+
+.reviewBadge {
+  position: absolute;
+  right: 15px;
+  bottom: 15px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: calc(100% - 30px);
+  padding: 13px 16px;
+  border-radius: 14px;
+  background: var(--white);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+}
+
+.reviewBadge svg {
+  flex-shrink: 0;
+  color: var(--red);
+}
+
+.reviewBadge > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.reviewBadge strong {
+  font-size: 16px;
+}
+
+.reviewBadge span {
+  font-size: 12px;
+  line-height: 1.3;
+}
+
+/* =========================================
+   REAL GOOGLE REVIEWS SECTION
+   ========================================= */
+
+.googleReviewsSection {
+  margin-top: 45px;
+  padding: 36px;
+  border: 1px solid #e3eaf2;
+  border-radius: 20px;
+  background: #f3f7fc;
+}
+
+.googleReviewsHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  margin-bottom: 25px;
+}
+
+.googleReviewsHeading h2 {
+  margin: 5px 0 10px;
+  font-size: clamp(26px, 3vw, 34px);
+  line-height: 1.2;
+}
+
+.googleReviewsSubtitle {
+  max-width: 650px;
+  margin: 0;
+  color: #52647c;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* GOOGLE RATING SUMMARY */
+
+.googleRatingSummary {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 14px;
+  padding: 15px 20px;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  background: var(--white);
+  box-shadow: 0 3px 12px rgba(6, 46, 100, 0.05);
+}
+
+.googleRatingNumber {
+  color: var(--navy);
+  font-size: 42px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.googleRatingSummary > div:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.googleRatingSummary > div:last-child > span {
+  color: #52647c;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+/* GOLD STARS */
+
+.googleStars {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  color: #f5ac00;
+}
+
+.googleStars svg {
+  flex-shrink: 0;
+}
+
+/* CAROUSEL LAYOUT */
+
+.googleCarousel {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) 48px;
+  align-items: center;
+  gap: 18px;
+}
+
+.googleCarouselArrow {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid #dce5ef;
+  border-radius: 50%;
+  background: var(--white);
+  color: var(--navy);
+  box-shadow: 0 3px 10px rgba(6, 46, 100, 0.08);
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.googleCarouselArrow:hover:not(:disabled) {
+  background: var(--navy);
+  color: var(--white);
+  transform: translateY(-2px);
+}
+
+.googleCarouselArrow:disabled {
+  opacity: 0.35;
+}
+
+/* INDIVIDUAL GOOGLE REVIEW CARD */
+
+.googleReviewCard {
+  min-width: 0;
+  min-height: 265px;
+  padding: 27px 30px;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  background: var(--white);
+  box-shadow: 0 8px 24px rgba(6, 46, 100, 0.07);
+  touch-action: pan-y;
+}
+
+.googleReviewTop {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 17px;
+}
+
+.googleReviewer {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
+}
+
+.googleReviewerAvatar {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 47px;
+  height: 47px;
+  border-radius: 50%;
+  background: var(--navy);
+  color: var(--white);
+  font-size: 21px;
+  font-weight: 800;
+}
+
+.googleReviewer > div:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.googleReviewerName {
+  color: var(--navy);
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+a.googleReviewerName:hover {
+  color: var(--red);
+  text-decoration: underline;
+}
+
+.googleReviewDate {
+  color: #64748b;
+  font-size: 12px;
+}
+
+.googleReviewSource {
+  flex-shrink: 0;
+  color: #4285f4;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.googleReviewCard > .googleStars {
+  margin-bottom: 16px;
+}
+
+.googleReviewText {
+  margin: 0 0 20px;
+  color: #334155;
+  font-size: 15px;
+  font-style: normal;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+
+.googleReviewOriginal {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--navy);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.googleReviewOriginal:hover {
+  color: var(--red);
+  text-decoration: underline;
+}
+
+/* CAROUSEL NAVIGATION DOTS */
+
+.googleCarouselDots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 23px;
+}
+
+.googleCarouselDot {
+  width: 11px;
+  height: 11px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #c5d1df;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.googleCarouselDot:hover {
+  background: #7d95b0;
+}
+
+.googleCarouselDot.active {
+  background: var(--red);
+  transform: scale(1.2);
+}
+
+/* GOOGLE LINK AND ATTRIBUTION */
+
+.googleReviewsFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 25px;
+  padding-top: 18px;
+  border-top: 1px solid #dce5ef;
+}
+
+.googleAttribution {
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.googleReviewsLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 11px 17px;
+  border-radius: 30px;
+  background: var(--navy);
+  color: var(--white);
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+  transition: background 0.2s ease;
+}
+
+.googleReviewsLink:hover {
+  background: var(--red);
+}
+
+.googleReviewsDisclosure {
+  margin: 14px 0 0;
+  color: #64748b;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.googleReviewsStatus {
+  padding: 30px 20px;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  background: var(--white);
+  color: #52647c;
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+/* =========================================
+   AREAS
+   ========================================= */
+
+.areas {
+  padding: 42px 0;
+  background:
+    linear-gradient(
+      rgba(3, 38, 79, 0.88),
+      rgba(3, 38, 79, 0.88)
+    ),
+    var(--areas-img, none) center / cover no-repeat;
+  background-color: var(--navy);
+  color: var(--white);
+}
+
+.areaContent {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 35px;
+}
+
+.areaContent > div {
+  max-width: 800px;
+}
+
+.areaContent h2 {
+  margin: 5px 0 12px;
+  font-size: clamp(26px, 3vw, 32px);
+  line-height: 1.2;
+}
+
+.areaContent p {
+  margin-bottom: 0;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.outlineButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  gap: 9px;
+  min-height: 46px;
+  padding: 12px 22px;
+  border: 2px solid var(--white);
+  border-radius: 50px;
+  color: var(--white);
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.outlineButton:hover {
+  background: var(--white);
+  color: var(--navy);
+}
+
+/* =========================================
+   CONTACT
+   ========================================= */
+
+.contactSection {
+  background: var(--white);
+}
+
+.contactContent {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 35px;
+}
+
+.contactContent > div {
+  max-width: 700px;
+}
+
+.contactContent h2 {
+  margin: 5px 0 12px;
+  font-size: clamp(26px, 3vw, 34px);
+}
+
+.contactContent p {
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.contactContent .primaryButton {
+  flex-shrink: 0;
+}
+
+/* =========================================
+   PHONE NUMBER POPUP
+   ========================================= */
+
+.phoneModalOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(2, 17, 39, 0.7);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+
+.phoneModal {
+  position: relative;
+  width: min(100%, 420px);
+  max-height: calc(100dvh - 40px);
+  overflow-y: auto;
+  padding: 30px 25px 25px;
+  border-radius: 20px;
+  background: var(--white);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+  color: var(--navy);
+  text-align: center;
+}
+
+.phoneModalClose {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: #f1f5f9;
+  color: var(--navy);
+}
+
+.phoneModalClose:hover {
+  background: #e2e8f0;
+}
+
+.phoneModalIcon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  background: #fff0f2;
+  color: var(--red);
+}
+
+.phoneModal h2 {
+  max-width: 320px;
+  margin: 0 auto 12px;
+  font-size: 23px;
+  line-height: 1.25;
+}
+
+.phoneModal > p {
+  margin: 0 0 22px;
+  color: #52647c;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.phoneModalOptions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.phoneModalOption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 58px;
+  padding: 13px 17px;
+  border-radius: 12px;
+  background: var(--red);
+  color: var(--white);
+  font-size: 18px;
+  font-weight: 800;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.phoneModalOption:hover {
+  background: var(--red-dark);
+  transform: translateY(-2px);
+}
+
+.phoneModalOption svg {
+  flex-shrink: 0;
+}
+
+.phoneModal .phoneModalNote {
+  margin: 20px 0 0;
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+/* =========================================
+   AREAS HEADER DROPDOWN
+   ========================================= */
+
+.navDropdown {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+
+.navDropdownTrigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #092858;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.navDropdownTrigger:hover,
+.navDropdownTriggerOpen {
+  color: #f3132c;
+}
+
+.navDropdownTrigger svg {
+  transition: transform 0.2s ease;
+}
+
+.navDropdownChevronOpen {
+  transform: rotate(180deg);
+}
+
+.navDropdownMenu {
+  position: absolute;
+  top: calc(100% - 4px);
+  left: -18px;
+  z-index: 100;
+  width: 245px;
+  padding: 10px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 14px 35px rgba(6, 46, 100, 0.18);
+}
+
+.navDropdownHeading {
+  padding: 10px 12px;
+  border-bottom: 1px solid #e2e8f0;
+  color: #64748b;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.navDropdownArea {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 45px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  color: #082c61;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.navDropdownArea > svg {
+  flex-shrink: 0;
+  color: #f3132c;
+}
+
+.navDropdownArea > span:nth-child(2) {
+  flex: 1;
+}
+
+.navDropdownArea:hover {
+  background: #f3f7fc;
+}
+
+.navDropdownComingSoon {
+  color: #94a3b8;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+
+/* AREAS CTA: red on every screen */
+.areas .outlineButton { background: var(--red); border-color: var(--red); color: #fff; }
+.areas .outlineButton:hover { background: var(--red-dark); border-color: var(--red-dark); color: #fff; }
+
+/* TABLET: comfortable layout without affecting wide desktop */
+@media (min-width: 901px) and (max-width: 1100px) {
+  .navLinks { gap: 16px; }
+  .navLinks a, .navDropdownTrigger { font-size: 13px; }
+  .navCall { padding-inline: 16px; }
+  .heroContent { padding-right: 42px; }
+  .hero h1 { font-size: 40px; }
+  .heroBrand { padding-left: 50px; }
+  .companyLogo { transform: translateX(10px); }
+  .callout { padding-inline: 16px; }
+  .calloutText strong { font-size: 20px; }
+  .calloutPhone { font-size: 17px; }
+  .serviceGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .serviceImage { height: 185px; }
+}
+
+/* =========================================
+   CLEAN RESPONSIVE RULES — SINGLE SOURCE
+   All desktop styles above stay unchanged.
+   ========================================= */
+
+.heroDesktopDescription, .heroDescriptionDesktop { display: block; }
+.heroMobileDescription, .heroDescriptionMobile, .heroGoogleBadge { display: none; }
+
+@media (max-width: 900px) {
+  .container { width: calc(100% - 28px); }
+  .header { height: 64px; }
+  .nav { gap: 10px; }
+  .navLinks { position: absolute; top: 100%; left: 0; right: 0; display: none; flex-direction: column; align-items: stretch; height: auto; max-height: calc(100dvh - 64px); overflow: auto; padding: 8px 18px 16px; gap: 0; background: #fff; box-shadow: 0 15px 26px rgba(6,46,100,.14); }
+  .navLinks.navLinksOpen { display: flex; }
+  .navLinks a { width: 100%; height: 48px; font-size: 16px; border-bottom: 1px solid #edf0f4; }
+  .navDropdown { display: block; height: auto; width: 100%; }
+  .navDropdownTrigger { width: 100%; justify-content: space-between; height: 48px; font-size: 16px; }
+  .navDropdownMenu { position: static; width: 100%; margin-bottom: 10px; box-shadow: none; }
+  .mobileMenuButton { display: inline-flex; }
+  .navCall { margin-left: auto; }
+
+  .hero { min-height: 0; background: #fff; }
+  .heroGrid { display: grid; grid-template-columns: 52% 48%; min-height: 0; align-items: stretch; }
+  .hero::before { display: block; background: var(--navy); clip-path: polygon(0 0, 52% 0, 57% 50%, 52% 100%, 0 100%); }
+  .hero::after { display: block; background: var(--red); clip-path: polygon(52% 0, 54% 0, 59% 50%, 54% 100%, 52% 100%, 57% 50%); pointer-events: none; }
+  .heroContent { padding: 24px 16px 24px 0; min-width: 0; }
+  .hero h1 { font-size: clamp(25px, 4.3vw, 38px); line-height: 1.09; }
+  .heroDescription { font-size: clamp(13px, 2vw, 16px); line-height: 1.46; }
+  .heroBrand { width: 100%; min-width: 0; margin: 0; padding: 15px 0 15px 24px; background: transparent; gap: 10px; }
+  .companyLogo { width: 100%; max-width: 100%; height: auto; margin: 0; transform: none; }
+  .callout { max-width: 100%; margin: 0; padding: 12px 8px; gap: 6px; }
+  .calloutClock { display: none; }
+  .calloutText strong { font-size: clamp(14px, 2.8vw, 20px); }
+  .calloutTagline { font-size: clamp(9px, 1.65vw, 12px); }
+  .calloutPhone { font-size: clamp(11px, 2.2vw, 17px); gap: 5px; }
+  .calloutPhone svg { width: 13px; height: 13px; }
+  .heroActions { margin-top: 16px; }
+  .heroActions .speak { display: none; }
+  .heroActions .primaryButton { max-width: 86%; min-width: 0; width: 86%; min-height: 50px; padding: 9px 10px; gap: 7px; }
+
+  .trustGrid { grid-template-columns: repeat(4, minmax(0,1fr)); }
+  .trustItem { flex-direction: column; align-items: center; justify-content: center; gap: 7px; min-height: 116px; padding: 13px 4px; text-align: center; border-bottom: none; }
+  .trustItem:first-child { border-left: 0; }
+  .trustItem:last-child { border-right: 0; }
+  .trustItem svg { width: 28px; height: 28px; }
+  .trustItem strong { font-size: clamp(11px, 1.8vw, 15px); line-height: 1.18; }
+  .trustItem small { font-size: clamp(10px, 1.5vw, 12px); line-height: 1.25; }
+  .serviceGrid { display: grid; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(220px,65%); gap: 14px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; padding-bottom: 15px; -webkit-overflow-scrolling: touch; }
+  .serviceCard { scroll-snap-align: start; }
+  .serviceImage { height: 170px; }
+  .serviceBody { min-height: 160px; }
+  .serviceBody h3 { font-size: 19px; }
+  .serviceBody p { font-size: 15px; }
+  .aboutGrid { gap: 25px; }
+  .sectionIntro { font-size: 16px; }
+  .googleReviewsHeading { flex-direction: column; align-items: flex-start; gap: 16px; }
+  .googleRatingSummary { padding: 12px 15px; }
+  .googleReviewsSection { padding: 22px 16px; }
+  .googleCarousel { grid-template-columns: minmax(0,1fr); }
+  .googleCarouselArrow { display: none; }
+  .googleReviewText { font-size: 16px; }
+  .phoneModalOverlay { padding: 0; position: fixed; inset: 0; width: 100%; height: 100dvh; z-index: 1000; }
+  .phoneModal { display: flex; flex-direction: column; justify-content: center; width: 100%; max-width: none; height: 100dvh; max-height: none; border-radius: 0; padding: 70px 22px; }
+  .phoneModalClose { top: 20px; right: 18px; width: 50px; height: 50px; }
+  .phoneModal h2 { max-width: 100%; font-size: 30px; }
+  .phoneModal > p { font-size: 17px; }
+  .phoneModalOptions { gap: 16px; }
+  .phoneModalOption { min-height: 80px; font-size: clamp(21px, 5.5vw, 28px); }
+}
+
+@media (max-width: 700px) {
+  .header { height: 64px; min-height: 64px; }
+  .header .nav { display: flex; width: calc(100% - 16px); height: 100%; margin-inline: auto; padding: 0; }
+  .navLinks, .navLinks.navLinksOpen { position: static; display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); align-items: center; justify-items: center; width: 100%; height: 100%; max-height: none; overflow: visible; gap: 0; padding: 0; border: 0; box-shadow: none; background: transparent; }
+  .mobileMenuButton, .navCall { display: none; }
+  .navLinks a, .navDropdownTrigger { display: inline-flex; align-items: center; justify-content: center; width: 100%; height: 100%; min-height: 0; padding: 0 1px; border: 0; font-size: clamp(9px, 2.55vw, 13px); font-weight: 800; white-space: nowrap; }
+  .navLinks a svg, .navDropdownTrigger svg { width: 10px; height: 10px; flex-shrink: 0; }
+  .navLinks a.active::after { right: 10%; left: 10%; bottom: 8px; width: auto; height: 3px; }
+  .navDropdown { position: relative; display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; border: none; }
+  .navDropdownTrigger { justify-content: center; gap: 3px; }
+  .navDropdownMenu { position: absolute; top: calc(100% - 3px); left: 0; z-index: 200; width: 210px; max-width: 90vw; padding: 8px; border: 1px solid #e2e8f0; border-radius: 12px; background: white; box-shadow: 0 12px 28px rgba(6,46,100,.18); }
+  .navDropdownArea { min-height: 42px; font-size: 13px; }
+
+  /* Preserve the approved mobile chevron and blue/white split. */
+  .hero { overflow: hidden; min-height: 0; background: #fff; }
+  .heroGrid { grid-template-columns: 50% 50%; min-height: 0; align-items: stretch; }
+  .hero::before { clip-path: polygon(0 0, 43% 0, 49% 50%, 43% 100%, 0 100%); }
+  .hero::after { clip-path: polygon(43% 0, 45% 0, 51% 50%, 45% 100%, 43% 100%, 49% 50%); z-index: 4; }
+  .heroContent { position: relative; isolation: isolate; padding: 18px 15px 20px 0; min-width: 0; }
+  .heroContent > * { position: relative; z-index: 1; }
+  .heroContent .eyebrow { margin: 0 0 6px; font-size: clamp(10px,2.5vw,12px); line-height: 1.25; letter-spacing: .8px; }
+  .hero h1 { font-size: clamp(23px,6.1vw,29px); margin: 6px 0 13px; line-height: 1.06; letter-spacing: -.5px; }
+  .heroDescription { font-size: 13px; line-height: 1.45; }
+  .heroContent .heroDesktopDescription, .heroContent .heroDescriptionDesktop { display: none !important; }
+  .heroContent .heroMobileDescription, .heroContent .heroDescriptionMobile { display: block !important; }
+  .heroActions { margin-top: 15px; }
+  .heroActions .primaryButton { width: 80%; max-width: 300px; min-width: 0; min-height: 48px; padding: 9px 9px; justify-content: center; gap: 7px; border-radius: 44px; }
+  .heroActions .primaryButton strong { font-size: 15px; white-space: nowrap; }
+  .heroActions .primaryButton small { font-size: 9px; white-space: nowrap; }
+  .heroActions .primaryButton svg { width: 17px; height: 17px; flex-shrink: 0; }
+  .heroActions .speak { display: none; }
+
+  .heroBrand { width: 100%; margin: 0; padding: 10px 0 10px 18px; gap: 7px; justify-content: center; background: transparent; }
+  .heroBrand .companyLogo { width: 115%; max-width: none; height: auto; margin: 0 0 -12px -7.5%; transform: translateY(-17px); }
+  .heroBrand .callout { width: 100%; max-width: 100%; min-width: 0; margin: 2px 0 0; padding: 10px 6px; border-radius: 14px; }
+  .calloutText { gap: 3px; }
+  .calloutText strong { font-size: clamp(13px,3.5vw,18px); }
+  .calloutTagline { font-size: clamp(9px,2.15vw,11px); }
+  .calloutPhone { font-size: clamp(11px,2.7vw,14px); }
+  .heroGoogleBadge { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 5px; width: 100%; margin-top: 6px; padding: 9px 7px; background: #f4f7fc; color: var(--navy); border: 1px solid #dfe6ef; border-radius: 12px; text-align: center; }
+  .heroGoogleStars .googleStars { justify-content: center; gap: 3px; }
+  .heroGoogleStars .googleStars svg { width: 18px; height: 18px; }
+  .heroGoogleBadgeText { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+  .heroGoogleBadgeText strong { font-size: 12px; font-weight: 800; }
+  .heroGoogleBadgeText span { color: #52647c; font-size: 10px; }
+
+  .trustItem { min-height: 108px; padding: 12px 4px; }
+  .trustItem svg { width: 27px; height: 27px; }
+  .trustItem strong { font-size: clamp(11px,2.7vw,13px); }
+  .trustItem small { font-size: clamp(10px,2.3vw,11px); }
+  .section { padding: 35px 0; }
+  .sectionTitle { font-size: clamp(27px,6.7vw,35px); }
+  .serviceGrid { grid-auto-columns: minmax(220px,78%); }
+  .aboutGrid { grid-template-columns: 1fr; }
+  .areaContent, .contactContent { flex-direction: column; align-items: flex-start; gap: 18px; }
+  .areaContent h2, .contactContent h2 { font-size: 27px; }
+  .areaContent p, .contactContent p { font-size: 16px; }
+  .googleReviewsFooter { flex-direction: column; align-items: stretch; }
+  .googleReviewsLink { width: 100%; }
+}
+
+/* Monument overlay removed to restore the clean hero. */
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
+
+/* =========================================
+   BANBURY MONUMENT BACKGROUND
+   DOES NOT CHANGE THE HERO LAYOUT
+   ========================================= */
+
+.heroContent {
+  position: relative;
+}
+
+/* Monument layer behind the text */
+.heroContent {
+  position: relative;
+  overflow: hidden;
+}
+
+.heroContent::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+
+  background-image: var(--hero-img, none);
+  background-repeat: no-repeat;
+  background-position: 10%;
+  background-size: auto 126%;
+
+  opacity: 0.26;
+}
+
+.heroContent > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Keep all writing and buttons above the monument */
+.heroContent > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Mobile positioning */
+@media (max-width: 700px) {
+  .heroContent::before {
+    background-position: 75% center;
+    background-size: auto 100%;
+    opacity: 0.16;
+  }
+}
+
+
+/* =========================================
+   BANBURY MONUMENT — LARGE, CLIPPED BACKGROUND
+   ========================================= */
+
+/* Keep the text above the monument */
+.heroContent {
+  position: relative;
+  z-index: 2;
+}
+
+/* Remove the old monument layer */
+.heroContent::before {
+  content: none;
+}
+
+/* Put monument into navy background layer */
+.hero::before {
+  background-image:
+    linear-gradient(
+      rgba(6, 46, 100, 0.76),
+      rgba(6, 46, 100, 0.76)
+    ),
+    var(--hero-img, none);
+
+  background-size:
+    cover,
+    auto 125%;
+
+  background-position:
+    center,
+    -10% center;
+
+  background-repeat: no-repeat;
+
+  /* Keep your existing red-chevron clip-path */
+}
+
+
+/* =========================================
+   STICKY HEADER
+   ALL OTHER SECTIONS UNCHANGED
+   ========================================= */
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: #ffffff;
+}
+
+/* =========================================
+   MOBILE HEADER — ONE EVENLY SPACED ROW
+   ========================================= */
+
+@media screen and (max-width: 700px) {
+
+  .header {
+    height: 72px;
+    min-height: 72px;
+  }
+
+  .header .nav {
+    display: flex;
+    width: calc(100% - 12px);
+    height: 100%;
+    margin-inline: auto;
+    padding: 0;
+  }
+
+  .navLinks,
+  .navLinks.navLinksOpen {
+    position: static;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    overflow: visible;
+    gap: 0;
+    padding: 0;
+    border: none;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .navLinks a,
+  .navDropdownTrigger {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    padding: 0 1px;
+    border: 0;
+    font-size: clamp(11px, 3vw, 14px);
+    font-weight: 800;
+    letter-spacing: -0.25px;
+    white-space: nowrap;
+  }
+
+  .navDropdown {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  .navDropdownTrigger {
+    gap: 2px;
+  }
+
+  .navLinks a svg,
+  .navDropdownTrigger svg {
+    width: 9px;
+    height: 9px;
+    flex-shrink: 0;
+  }
+
+  .navLinks a.active::after {
+    right: 8%;
+    bottom: 8px;
+    left: 8%;
+    width: auto;
+    height: 3px;
+  }
+
+  .navCall,
+  .mobileMenuButton {
+    display: none;
+  }
+
+  .navDropdownMenu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 1001;
+    width: 210px;
+    max-width: 90vw;
+    height: auto;
+    padding: 8px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    background: #ffffff;
+    box-shadow: 0 12px 28px rgba(6, 46, 100, 0.18);
+  }
+}
+
+@media (max-width: 700px) {
+  .heroContent .heroDescription {
+    display: block;
+  }
+}
+
+/* =========================================
+   SMALL HERO / TRUST BAR TIDY-UP FIXES
+   ========================================= */
+
+/* Keep right hero column the same but tighten it a bit */
+
+/* HOMEPAGE LOGO — DESKTOP SIZE AND POSITION */
+
+@media (min-width: 901px) {
+  .heroBrand .companyLogo {
+    display: block;
+    width: 100% !important;
+    max-width: 450px !important;
+    height: auto !important;
+    margin: -30px auto 14px !important;
+    transform: translate(10px, -45px) scale(1.15) !important;
+    transform-origin: center;
+  }
+}
+
+
+/* Move logo up a little and make it a bit bigger */
+.companyLogo {
+  display: block;
+  width: min(100%, 360px) !important;
+  max-width: 360px !important;
+  margin: -12px auto 14px !important;
+}
+
+/* Make sure the blue hero side clips the monument image */
+.heroContent {
+  position: relative;
+  overflow: hidden !important;
+  isolation: isolate;
+}
+
+/* Monument image inside blue section */
+.heroMonument,
+.banburyMonument,
+.monumentImage {
+  position: absolute;
+  left: 44% !important;
+  bottom: 0 !important;
+  transform: translateX(-50%) !important;
+  width: 78% !important;
+  max-width: none !important;
+  height: auto !important;
+  opacity: 0.22 !important;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Keep hero text/button above the monument image */
+.heroContent > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Google reviews box: move down a little and make longer */
+.googleReviewsCard,
+.heroReviewCard,
+.heroReviewsCard {
+  width: min(100%, 350px) !important;
+  max-width: 350px !important;
+  margin: 24px auto 0 !important;
+  padding: 18px 22px !important;
+}
+
+/* Trust row: push outer cards inward slightly */
+.trustGrid {
+  padding-left: 10px !important;
+  padding-right: 10px !important;
+  box-sizing: border-box;
+}
+
+.trustItem {
+  justify-content: center;
+}
+
+.trustItem:first-child {
+  padding-left: 12px !important;
+}
+
+.trustItem:last-child {
+  padding-right: 1px !important;
+}
+
+
+/* =========================================
+   MOBILE — BIGGER LOGO + EVEN TRUST BOXES
+   DESKTOP UNCHANGED
+   ========================================= */
+
+@media (max-width: 700px) {
+
+  /* Make logo larger without moving the phone boxes */
+  .heroBrand .companyLogo {
+    width: 125% !important;
+    max-width: none !important;
+    height: auto !important;
+
+    margin-left: -12.5% !important;
+    margin-right: 0 !important;
+    margin-top: 0 !important;
+    margin-bottom: -18px !important;
+
+    transform: translateY(-18px) !important;
+  }
+
+  /* Remove the padding added in the wrong direction */
+  .trustGrid {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  /* All four boxes have equal spacing */
+  .trustItem,
+  .trustItem:first-child,
+  .trustItem:last-child {
+    min-width: 0;
+    padding-left: 5px !important;
+    padding-right: 5px !important;
+    justify-content: center;
+    text-align: center;
+  }
+
+  /* Keep icons centred */
+  .trustItem > div {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+  }
+
+  .trustItem > span {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+  }
+}
+
+
+/* =========================================
+   FINAL MOBILE HERO FIXES — ONLY 3 CHANGES
+   ========================================= */
+
+@media screen and (max-width: 700px) {
+
+  /* 1. MUCH BIGGER LOGO */
+  .heroBrand .companyLogo {
+    display: block !important;
+    width: 130% !important;
+    max-width: none !important;
+    height: auto !important;
+
+    margin: 0 0 -18px -22.5% !important;
+    transform: translate(20px, -40px) !important;
+  }
+
+  /* 2. GOOGLE REVIEWS — LOWER AND WIDER */
+  .heroBrand .heroGoogleBadge {
+    display: flex;
+    width: 110% !important;
+    max-width: none !important;
+    margin: 28px 0 0 -5% !important;
+    padding: 12px 8px !important;
+    box-sizing: border-box;
+  }
+
+  /* 3. KEEP MONUMENT INSIDE THE NAVY SHAPE */
+  .heroContent::before {
+    content: none !important;
+  }
+
+  .hero::before {
+    background-image:
+      linear-gradient(
+        rgba(6, 46, 100, 0.76),
+        rgba(6, 46, 100, 0.76)
+      ),
+      var(--hero-img, none);
+
+    background-repeat: no-repeat;
+    background-size: cover, auto 125%;
+    background-position: center, -20% center;
+
+    /* Clip image to the existing navy arrow shape */
+    clip-path: polygon(
+      0 0,
+      43% 0,
+      49% 50%,
+      43% 100%,
+      0 100%
+    );
+  }
+}
+
+
+/* MOBILE ONLY — POSITION CALL-OUT AND REVIEWS */
+
+@media (max-width: 700px) {
+
+  /* Red 24/7 CALL-OUT box */
+  .heroBrand .callout {
+    transform: translate(0px, -a5px);
+  }
+
+  /* Google Reviews box */
+  .heroBrand .heroGoogleBadge {
+    transform: translate(0px, 10px);
+  }
+}
+
+
+/* MOBILE ONLY — ADJUST OUTER TRUST BOXES */
+
+@media (max-width: 700px) {
+
+  /* Fully Insured — far-left box */
+  .trustItem:first-child {
+    transform: translateX(-8px);
+  }
+
+  /* Clear Upfront Pricing — far-right box */
+  .trustItem:last-child {
+    transform: translateX(8px);
+  }
+
+}
+
+
+/* SHOW GOOGLE REVIEWS BADGE ON DESKTOP ONLY */
+
+@media (min-width: 901px) {
+  .heroBrand .heroGoogleBadge {
+    display: flex !important;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    width: 100%;
+    max-width: 320px;
+    margin: 12px auto 0;
+    padding: 12px 16px;
+
+    background: #f4f7fc;
+    border: 1px solid #dfe6ef;
+    border-radius: 12px;
+    color: #062e64;
+    text-align: center;
+  }
+
+  .heroGoogleStars .googleStars {
+    justify-content: center;
+  }
+
+  .heroGoogleBadgeText {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .heroGoogleBadgeText strong {
+    font-size: 14px;
+    font-weight: 800;
+  }
+
+  .heroGoogleBadgeText span {
+    font-size: 12px;
+    color: #52647c;
+  }
+}
+
+
+/* FIX BANBURY MONUMENT POSITION ON DESKTOP ONLY */
+
+@media (min-width: 901px) {
+  .hero::before {
+    background-position:
+      center,
+      0% center !important;
+
+    background-size:
+      cover,
+      60% auto !important;
+
+    background-repeat: no-repeat;
+  }
+}
+
+
+/* HOMEPAGE LOGO — LARGER ON DESKTOP ONLY */
+
+@media (min-width: 901px) {
+  .heroBrand .companyLogo {
+    width: 100% !important;
+    max-width: 410px !important;
+    height: auto !important;
+    margin: -12px auto 10px !important;
+    transform: translateX(10px) !important;
+    object-fit: contain;
+  }
+}
+
+
+/* MOBILE ONLY — LOGO SLIGHTLY BIGGER AND HIGHER */
+
+@media (max-width: 700px) {
+  .heroBrand .companyLogo {
+    width: 140% !important;
+    max-width: none !important;
+transform: translate(10px, -50px) !important;  }
+}
+
+
+/* MOBILE ONLY — KEEP LOGO BEHIND RED ARROW */
+
+@media (max-width: 700px) {
+  .heroBrand {
+    clip-path: none !important;
+  }
+
+  .heroBrand .companyLogo {
+    clip-path: polygon(
+      10% 0,
+      100% 0,
+      100% 100%,
+      10% 100%
+    );
+  }
+}
+
+
+/* =========================================
+   MOBILE HOMEPAGE — CLEAN RIGHT HERO SECTION
+   ========================================= */
+
+@media (max-width: 700px) {
+
+  /* Right-hand white section */
+  .heroBrand {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    gap: 16px !important;
+    padding: 15px 8px 15px 18px !important;
+
+    overflow: hidden !important;
+    clip-path: none !important;
+  }
+
+  /* Oxfordshire Plumbing Solutions logo */
+  .heroBrand .companyLogo {
+    display: block !important;
+    width: 112% !important;
+    max-width: none !important;
+    height: auto !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    transform: translateX(3px) !important;
+    clip-path: none !important;
+    object-fit: contain !important;
+  }
+
+  /* Red 24/7 call-out box */
+  .heroBrand .callout {
+    width: 100% !important;
+    max-width: 100% !important;
+
+    margin: 0 !important;
+    padding: 12px 8px !important;
+
+    border-radius: 14px !important;
+  }
+
+  /* Google Reviews badge */
+  .heroBrand .heroGoogleBadge {
+    display: flex !important;
+    width: 100% !important;
+    max-width: 100% !important;
+
+    margin: 0 !important;
+    padding: 12px 6px !important;
+
+    border-radius: 12px !important;
+  }
+}
+
+/* MOBILE ONLY — LOGO BIGGER AND HIGHER */
+
+@media (max-width: 700px) {
+  .heroBrand .companyLogo {
+    width: 140% !important;
+    max-width: none !important;
+    transform: translate(-2px, -55px) !important;
+  }
+}
+
+
+/* DESKTOP ONLY — MOVE HERO LOGO LEFT */
+
+@media (min-width: 901px) {
+  .heroBrand .companyLogo {
+    position: relative;
+    left: -25px;
+  }
+}
+
+/* HOMEPAGE HERO POSITION ADJUSTMENTS */
+
+/* DESKTOP */
+@media (min-width: 701px) {
+  .heroLogo {
+    transform: translateY(15px);
+  }
+
+  .heroCallout {
+    transform: translateY(-20px);
+  }
+}
+
+/* MOBILE */
+@media (max-width: 700px) {
+  .heroLogo {
+    transform: translateY(25px);
+  }
+
+  .heroCallout {
+    transform: translateY(-20px);
+  }
+}
+
+
+
+/* HOMEPAGE HERO POSITION FIX - MOBILE ONLY */
+@media (max-width: 700px) {
+
+  /* Move Oxfordshire logo DOWN */
+  .hero .heroBrand {
+    translate: 0 15px !important;
+  }
+
+  /* Move red call-out box UP */
+  .hero .calloutWithNumbers {
+    translate: 0 -35px !important;
+  }
+
+  /* Move Google Reviews badge UP and make it larger */
+  .heroGoogleBadge {
+    translate: 0 -10px !important;
+    scale: 1.1 !important;
+    transform-origin: bottom right;
+  }
+}
+
+
+/* HOMEPAGE MOBILE AREAS DROPDOWN SIZE */
+@media (max-width: 700px) {
+
+  .navDropdown .navDropdownMenu {
+    width: 290px !important;
+    max-width: calc(100vw - 20px) !important;
+    padding: 12px !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    border-radius: 14px !important;
+    z-index: 500 !important;
+  }
+
+  .navDropdown .navDropdownHeading {
+    font-size: 15px !important;
+    font-weight: 800 !important;
+    padding: 9px 10px !important;
+  }
+
+  .navDropdown .navDropdownArea {
+    min-height: 52px !important;
+    padding: 12px !important;
+    font-size: 16px !important;
+    gap: 10px !important;
+  }
+
+  .navDropdown .navDropdownArea svg {
+    width: 19px !important;
+    height: 19px !important;
+    flex-shrink: 0;
+  }
+}
+
+
+/* HOMEPAGE WHATSAPP CTA */
+.heroActions {
+  flex-wrap: wrap;
+}
+
+.heroActions .heroWhatsApp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 38px;
+  padding: 8px 15px;
+  border-radius: 30px;
+  background: #16844b;
+  color: white;
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.heroActions .heroWhatsApp:hover {
+  background: #116b3d;
+}
+
+.heroActions .heroWhatsApp svg {
+  flex-shrink: 0;
+}
+
+@media (max-width: 700px) {
+  .heroActions {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 7px;
+  }
+
+  .heroActions .heroWhatsApp {
+    width: 80%;
+    max-width: 300px;
+    min-height: 36px;
+    padding: 7px 10px;
+    font-size: 12px;
+  }
+}
+
+
+/* NARROW DESKTOP HOMEPAGE LOGO FIX */
+@media (min-width: 901px) and (max-width: 1400px) {
+  .hero .heroBrand .companyLogo {
+    width: 85% !important;
+    max-width: 340px !important;
+    left: 0 !important;
+    transform: none !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+}
+
+
+/* LARGE DESKTOP HOMEPAGE LOGO FIX */
+@media (min-width: 1500px) {
+  .hero .heroBrand .companyLogo {
+    width: 85% !important;
+    max-width: 330px !important;
+    left: 0 !important;
+    transform: none !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+}
+
+
+/* LARGE DESKTOP HOMEPAGE BOX POSITION */
+@media (min-width: 1500px) {
+  .hero .heroBrand .companyLogo {
+    position: relative !important;
+    left: 90px !important;
+  }
+
+  .hero .heroBrand .calloutWithNumbers {
+    position: relative !important;
+    left: 90px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    translate: none !important;
+  }
+
+  .hero .heroBrand .heroGoogleBadge {
+    position: relative !important;
+    left: 90px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    translate: none !important;
+  }
+}
+
+
+/* HOMEPAGE RESPONSIVE TABLET LAYOUT FIX */
+/* Only intermediate widths: original phone and desktop layouts stay intact */
+@media (min-width: 701px) and (max-width: 900px) {
+
+  .hero {
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+  }
+
+  .heroGrid {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    height: auto !important;
+    min-height: 0 !important;
+  }
+
+  /* Remove the diagonal divider when the sections stack */
+  .hero::before,
+  .hero::after {
+    display: none !important;
+    content: none !important;
+  }
+
+  /* Navy section: content can grow without being clipped */
+  .heroContent {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    box-sizing: border-box !important;
+    padding: 32px 28px !important;
+    background: #062e64 !important;
+  }
+
+  .heroContent h1 {
+    max-width: 100% !important;
+    font-size: clamp(30px, 5vw, 43px) !important;
+    line-height: 1.12 !important;
+  }
+
+  .heroDescription {
+    max-width: 100% !important;
+  }
+
+  .heroActions {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 10px !important;
+    width: 100% !important;
+  }
+
+  /* White section below, with no overlap */
+  .heroBrand {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    box-sizing: border-box !important;
+    padding: 24px 20px 30px !important;
+    gap: 15px !important;
+    background: #ffffff !important;
+    translate: none !important;
+  }
+
+  .heroBrand .companyLogo {
+    position: static !important;
+    display: block !important;
+    width: min(100%, 340px) !important;
+    max-width: 340px !important;
+    height: auto !important;
+    margin: 0 auto !important;
+    transform: none !important;
+    translate: none !important;
+    clip-path: none !important;
+  }
+
+  .heroBrand .calloutWithNumbers {
+    position: static !important;
+    width: fit-content !important;
+    max-width: 100% !important;
+    height: auto !important;
+    margin: 0 auto !important;
+    transform: none !important;
+    translate: none !important;
+  }
+
+  .heroBrand .heroGoogleBadge {
+    position: static !important;
+    display: flex !important;
+    width: min(100%, 320px) !important;
+    max-width: 320px !important;
+    height: auto !important;
+    margin: 0 auto !important;
+    transform: none !important;
+    translate: none !important;
+    scale: 1 !important;
+  }
+}
+
+
+/* ==========================================
+   HOMEPAGE MOBILE NAVIGATION — FINAL FIX
+   Seven links in one horizontally scrolling row
+   ========================================== */
+
+@media (max-width: 700px) {
+  .header {
+    height: 58px !important;
+    min-height: 58px !important;
+    max-height: 58px !important;
+  }
+
+  .header .container.nav {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 58px !important;
+    min-height: 58px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+
+  .header .navLinks,
+  .header .navLinks.navLinksOpen {
+    position: static !important;
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    flex: 1 1 100% !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    height: 58px !important;
+    max-height: 58px !important;
+    margin: 0 !important;
+    padding: 0 8px !important;
+    gap: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    background: #fff !important;
+    box-shadow: none !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .header .navLinks::-webkit-scrollbar {
+    display: none;
+  }
+
+  .header .navLinks > a,
+  .header .navDropdownTrigger {
+    position: relative;
+    display: inline-flex !important;
+    flex: 0 0 auto !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: auto !important;
+    min-width: max-content !important;
+    height: 58px !important;
+    min-height: 58px !important;
+    margin: 0 !important;
+    padding: 0 12px !important;
+    font-size: 13px !important;
+    font-weight: 800 !important;
+    line-height: 1 !important;
+    letter-spacing: 0 !important;
+    white-space: nowrap !important;
+    border: none !important;
+  }
+
+  .header .navDropdown {
+    position: static !important;
+    display: flex !important;
+    flex: 0 0 auto !important;
+    width: auto !important;
+    min-width: max-content !important;
+    height: 58px !important;
+    margin: 0 !important;
+  }
+
+  .header .navDropdownTrigger {
+    gap: 4px !important;
+  }
+
+  .header .navCall,
+  .header .mobileMenuButton {
+    display: none !important;
+  }
+
+  .header .navDropdownMenu {
+    position: fixed !important;
+    top: 58px !important;
+    left: 12px !important;
+    z-index: 2000 !important;
+    width: 220px !important;
+    height: auto !important;
+    max-height: 65vh !important;
+    overflow-y: auto !important;
+    background: #fff !important;
+  }
+}
+
+
+/* =============================================
+   HOMEPAGE BRANDED TOP HEADER — FINAL
+   Only affects .homeBrand* elements.
+   Existing homepage navigation and hero unchanged.
+   ============================================= */
+
+.homeBrandBar {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: 52% 48%;
+  width: 100%;
+  min-height: 136px;
+  background: #fff;
+  overflow: hidden;
+}
+
+.homeBrandLogo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 10px 18px;
+  background: #fff;
+}
+
+.homeBrandHouse {
+  display: block;
+  width: 135px;
+  max-width: 25%;
+  max-height: 115px;
+  height: auto;
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
+.homeBrandWordmark {
+  display: block;
+  width: 420px;
+  max-width: 73%;
+  height: auto;
+  object-fit: contain;
+}
+
+.homeBrandEmergency {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  gap: 16px;
+  min-width: 0;
+  padding: 12px 18px 12px 42px;
+  background: #082f69;
+  color: #fff;
+  /* Right edge of red stroke follows this cut exactly. */
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 22px 100%);
+}
+
+.homeBrandEmergency::before {
+  content: none;
+  display: none;
+}
+
+/* Draw the stripe on the parent so the navy panel cannot clip it.
+   Red ends at 52% on top and at 52% + 22px on bottom,
+   exactly where the navy starts. No exposed navy/white wedge. */
+.homeBrandBar::after {
+  content: "";
+  position: absolute;
+  z-index: 5;
+  top: 0;
+  left: calc(52% - 14px);
+  width: 36px;
+  height: 100%;
+  background: #f52230;
+  clip-path: polygon(0 0, 14px 0, 36px 100%, 22px 100%);
+  pointer-events: none;
+}
+
+.homeBrandStatus {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+
+.homeBrandClock {
+  display: grid;
+  place-items: center;
+  flex: 0 0 54px;
+  width: 54px;
+  height: 54px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: #f52230;
+  color: #fff;
+  font-size: 37px;
+  line-height: 1;
+}
+
+.homeBrandStatusText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.homeBrandStatusText strong {
+  color: #fff;
+  font-size: 34px;
+  line-height: 1;
+}
+
+.homeBrandStatusText span {
+  color: #fff;
+  font-size: 10px;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.homeBrandContact {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+}
+
+.homeBrandContact > a {
+  color: #fff;
+  font-size: 17px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.homeBrandContact .homeBrandWhatsApp {
+  padding: 9px 14px;
+  border-radius: 30px;
+  background: #0c9753;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+@media (min-width: 701px) and (max-width: 1100px) {
+  .homeBrandBar { min-height: 110px; }
+  .homeBrandLogo { gap: 8px; padding: 8px 10px; }
+  .homeBrandHouse { width: 90px; max-height: 90px; }
+  .homeBrandWordmark { max-width: 74%; }
+  .homeBrandEmergency { gap: 8px; padding: 9px 8px 9px 30px; }
+  .homeBrandClock { width: 37px; height: 37px; flex-basis: 37px; font-size: 25px; }
+  .homeBrandStatusText strong { font-size: 24px; }
+  .homeBrandStatusText span { font-size: 7px; }
+  .homeBrandContact > a { font-size: 11px; }
+  .homeBrandContact .homeBrandWhatsApp { padding: 7px 9px; font-size: 9px; }
+}
+
+@media (max-width: 700px) {
+  .homeBrandBar {
+    grid-template-columns: 52% 48%;
+    height: 132px;
+    min-height: 132px;
+    max-height: 132px;
+  }
+
+  .homeBrandLogo {
+    gap: 3px;
+    padding: 5px 3px;
+    justify-content: center;
+  }
+
+  .homeBrandHouse {
+    width: 54px;
+    max-width: 28%;
+    max-height: 95px;
+  }
+
+  .homeBrandWordmark {
+    width: auto;
+    max-width: 74%;
+    max-height: 100px;
+  }
+
+  .homeBrandEmergency {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 8px 4px 8px 17px;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 16px 100%);
+  }
+
+  .homeBrandBar::after {
+    left: calc(52% - 11px);
+    width: 27px;
+    clip-path: polygon(0 0, 11px 0, 27px 100%, 16px 100%);
+  }
+
+  .homeBrandStatus { width: 100%; justify-content: center; gap: 6px; }
+  .homeBrandClock { width: 32px; height: 32px; flex-basis: 32px; border-width: 2px; font-size: 21px; }
+  .homeBrandStatusText strong { font-size: 23px; }
+  .homeBrandStatusText span { font-size: 7px; line-height: 1.3; }
+  .homeBrandContact { width: 100%; align-items: center; gap: 5px; }
+  .homeBrandContact > a { font-size: 12px; font-weight: 900; }
+  .homeBrandContact .homeBrandWhatsApp { display: none; }
+}
+
+@media (max-width: 375px) {
+  .homeBrandBar { height: 120px; min-height: 120px; max-height: 120px; }
+  .homeBrandHouse { width: 46px; }
+  .homeBrandStatusText strong { font-size: 21px; }
+  .homeBrandContact > a { font-size: 11px; }
+}
+
+
+/* HOMEPAGE TOP HEADER — FINAL PROPORTION FIX */
+
+@media (max-width: 700px) {
+  .homeBrandBar {
+    grid-template-columns: 58% 42%;
+    height: 105px;
+    min-height: 105px;
+    max-height: 105px;
+  }
+
+  .homeBrandLogo {
+    padding: 4px 8px;
+    gap: 5px;
+  }
+
+  .homeBrandHouse {
+    width: 55px;
+    max-width: 24%;
+    max-height: 82px;
+  }
+
+  .homeBrandWordmark {
+    max-width: 74%;
+    max-height: 82px;
+  }
+
+  .homeBrandEmergency {
+    gap: 5px;
+    padding: 5px 3px 5px 17px;
+  }
+
+  .homeBrandStatus {
+    gap: 4px;
+  }
+
+  .homeBrandClock {
+    width: 26px;
+    height: 26px;
+    flex-basis: 26px;
+    font-size: 17px;
+  }
+
+  .homeBrandStatusText strong {
+    font-size: 20px;
+  }
+
+  .homeBrandStatusText span {
+    font-size: 6px;
+  }
+
+  .homeBrandContact {
+    gap: 3px;
+  }
+
+  .homeBrandContact > a {
+    font-size: 10px;
+  }
+
+  /* Move the red diagonal to the new 58% boundary */
+  .homeBrandBar::after {
+    left: calc(58% - 11px);
+  }
+}

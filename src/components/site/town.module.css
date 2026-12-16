@@ -1,0 +1,1640 @@
+/* Bicester landing page only. CSS module prevents homepage styling changes. */
+
+
+
+.page{--n:#062e64;--r:#f3132c;--p:#082b61;color:var(--p);background:#fff;font-family:Arial,Helvetica,sans-serif;overflow-x:hidden}
+
+
+
+.page *{box-sizing:border-box}.page button{cursor:pointer}.page a{text-decoration:none}.page button,.page a{-webkit-tap-highlight-color:transparent}
+
+
+
+.siteHeader{position:sticky;top:0;z-index:40;background:white;box-shadow:0 1px 3px #082b6120}.headerTop{display:flex;min-height:116px;max-width:1440px;margin:auto}.brand{flex:0 0 54%;display:flex;align-items:center;padding:7px 25px}.brand img{display:block;width:min(96%,550px);max-height:108px;object-fit:contain;object-position:left center}.headerRight{flex:1;background:var(--n);color:#fff;display:flex;align-items:center;justify-content:space-evenly;padding:9px 15px 10px 37px;position:relative}.headerRight:before{content:"";position:absolute;left:-43px;top:0;bottom:0;width:54px;background:var(--r);clip-path:polygon(0 0,13px 0,100% 100%,41px 100%)}.headerRight:after{content:"";position:absolute;left:-32px;top:0;bottom:0;width:40px;background:var(--n);clip-path:polygon(0 0,11px 0,100% 100%,29px 100%)}.emergencyInfo{display:flex;align-items:center;gap:10px;min-width:0}.emergencyInfo>svg{color:#fff;background:var(--r);border:3px solid white;border-radius:50%;width:57px;height:57px;padding:10px;flex-shrink:0}.emergencyInfo>div{display:flex;flex-direction:column}.emergencyInfo strong{font-size:29px;line-height:1}.emergencyInfo span{font-size:10px;white-space:nowrap}.emergencyInfo small{font-size:9px;margin-top:6px;white-space:nowrap}.topContact{display:flex;flex-direction:column;align-items:flex-start;gap:3px}.topCall{border:0;border-radius:28px;background:var(--r);color:white;font-weight:800;display:flex;align-items:center;gap:10px;padding:8px 19px;font-size:15px;white-space:nowrap}.topContact>a{color:white;display:flex;align-items:center;gap:7px;font-size:19px;line-height:1.1;font-weight:800;white-space:nowrap}.nav{height:39px;display:flex;align-items:stretch;justify-content:center;gap:clamp(18px,3.2vw,48px);padding:0 12px}.nav>a,.areasNav>summary{display:flex;align-items:center;justify-content:center;gap:4px;height:100%;border:0;background:transparent;font-size:12px;font-weight:750;color:var(--n);white-space:nowrap}.nav>a:hover,.areasNav>summary:hover{color:var(--r)}.areasNav{height:100%;position:relative}.areasDropdown{position:absolute;z-index:50;top:100%;left:-20px;width:210px;padding:10px;border:1px solid #dfe7f2;border-radius:10px;background:white;box-shadow:0 15px 22px #09285825}.areasDropdown a{display:block;padding:9px;color:var(--n);font-size:12px;font-weight:700}
+
+
+
+.hero{height:368px;position:relative;overflow:hidden;background:#063169}.heroPhoto{position:absolute;inset:0 0 0 35%;background-image:var(--hero-img, none);background-position:center var(--hero-pos, 45%);background-size:cover;background-color:#b5c8d6}.heroShade{position:absolute;inset:0;background:linear-gradient(90deg,#052b60 0%,#052b60 30%,rgba(5,43,96,.92) 35%,rgba(5,43,96,.55) 45%,transparent 61%)}.heroContent{position:relative;z-index:2;width:45%;height:100%;max-width:580px;padding:18px 15px 10px max(40px,calc((100vw - 1330px)/2 + 40px));color:#fff}.eyebrowLight{display:block;font-size:12px;font-weight:800;letter-spacing:.7px}.hero h1{font-size:clamp(32px,4.4vw,55px);line-height:.91;letter-spacing:-1.7px;margin:4px 0 9px;color:white;font-weight:900}.hero h1 em{color:var(--r);font-style:normal}.heroContent>p{font-size:clamp(11px,1.2vw,14px);line-height:1.22;max-width:440px;margin:0 0 10px}.heroCall{background:var(--r);color:white;display:flex;align-items:center;gap:10px;padding:8px 17px;border-radius:40px;border:0;min-width:232px}.heroCall span{display:flex;flex-direction:column;align-items:flex-start}.heroCall strong{font-size:21px;line-height:1}.heroCall small{font-size:9px;white-space:nowrap}.ctaArrow{margin-left:auto}.heroCallout{position:absolute;right:2.8%;bottom:9px;z-index:3;display:flex;align-items:flex-start;gap:12px;padding:14px 18px;color:white;background:var(--r);border:0;border-radius:14px;box-shadow:0 5px 15px #061c3630;text-align:left}.heroCallout>svg{border:3px solid white;border-radius:50%;width:52px;height:52px;padding:9px;flex-shrink:0}.heroCallout>span{display:flex;flex-direction:column;gap:2px}.heroCallout strong{font-size:23px;white-space:nowrap}.heroCallout small{font-size:10px}.heroCallout b{display:flex;align-items:center;gap:8px;font-size:19px;white-space:nowrap}
+
+
+
+.trustBar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#07326b;min-height:61px;padding:0 max(22px,calc((100vw - 1330px)/2));color:#fff}.trustBar>div{display:flex;align-items:center;justify-content:center;gap:12px;padding:10px 12px;border-right:1px solid #ffffff25}.trustBar>div:last-child{border-right:0}.trustBar svg{width:32px;height:32px;flex-shrink:0}.trustBar span{display:flex;flex-direction:column;gap:3px}.trustBar strong{font-size:13px}.trustBar small{font-size:10px;color:#d7e3f3}
+
+
+
+.services,.about,.nearby,.lowerColumns{max-width:1360px;margin:0 auto}.services{padding:13px 27px 10px;text-align:center}.kicker{font-size:11px;letter-spacing:.3px;text-transform:uppercase;margin:0 0 3px;color:var(--n)}.services h2{font-size:27px;line-height:1.1;margin:0 0 3px;font-weight:800;color:#050c8e}.sectionIntro{max-width:950px;margin:0 auto 13px;font-size:13px;line-height:1.24;color:#131f66}.serviceCards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}.serviceCard{border:1px solid #dfe3e9;border-radius:4px;text-align:left;overflow:hidden;min-width:0;background:#fff;box-shadow:0 2px 6px #0a2a5a10}.serviceCard>img{display:block;width:100%;height:105px;object-fit:cover}.serviceCard>div{min-height:85px;padding:8px 8px 24px;position:relative}.serviceCard h3{margin:0 0 5px;font-size:12px;color:#031a83}.serviceCard p{font-size:10px;line-height:1.3;margin:0;color:#121d6e}.serviceCard button{position:absolute;bottom:7px;right:6px;border:0;border-radius:50%;background:var(--r);color:white;display:grid;place-items:center;width:23px;height:23px}
+
+
+
+.about{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:0 28px 8px}.aboutCopy{padding:5px 5px}.about h2,.nearby h2{font-size:28px;line-height:1.08;margin:0 0 7px;color:#030b88}.aboutCopy>p:not(.kicker){font-size:13px;line-height:1.35;margin:0}.about ul{padding:0;margin:8px 0 0;list-style:none}.about li{display:flex;align-items:center;gap:8px;margin:4px 0;font-size:12px;line-height:1.2;color:#152568}.about li>span{background:var(--r);border-radius:50%;color:white;display:grid;place-items:center;width:17px;height:17px;flex-shrink:0}.vanPhoto{background:var(--about-img, none) center var(--about-pos, center) / cover no-repeat,#103a6b;min-height:245px}
+
+
+
+.nearby{display:grid;grid-template-columns:2fr 1fr;gap:20px;background:#eaf6fd;padding:14px 28px 15px}.nearby h2{font-size:24px}.nearbyLeft>p:not(.kicker){margin:4px 0 10px;font-size:13px}.areaPills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.areaPills span{display:grid;place-items:center;text-align:center;padding:10px 5px;min-height:33px;border-radius:28px;background:var(--n);color:#fff;font-size:11px}.nearbyFeature{align-self:start}.cityPhoto{height:85px;background:var(--feature-img, none) center var(--feature-pos, center) / cover no-repeat,#b4c8d8;display:flex;align-items:center;justify-content:space-between;padding:5px 12px}.cityPhoto svg{color:#09a6e7;stroke-width:3;width:43px;height:43px;filter:drop-shadow(0 1px 2px white)}.cityPhoto strong{background:#112033;color:#fff;padding:7px 12px;text-align:center;font-size:12px;border:2px solid white;border-radius:5px}.nearbyFeature h3{font-size:14px;margin:5px 0 2px;color:#00097b}.nearbyFeature>p{font-size:11px;line-height:1.35;margin:0;color:#13236b}
+
+
+
+.lowerColumns{display:grid;grid-template-columns:1.4fr 1fr;gap:30px;padding:11px 28px 13px}.reviews h2{font-size:19px;color:#041282;margin:2px 0 4px}.reviewScore{display:flex;align-items:center;gap:9px}.stars{display:inline-flex;gap:1px;color:#ffbb00}.reviewScore span:not(.stars){font-size:11px;color:#203674}.reviewQuotes{display:grid;grid-template-columns:1fr 1fr;gap:14px}.reviewQuotes blockquote{position:relative;margin:10px 0 0;padding:0 0 0 21px;min-width:0}.reviewQuotes blockquote>span{position:absolute;left:0;top:-9px;font-size:58px;line-height:1;color:#b5d9f0;font-weight:900}.reviewQuotes p{font-size:11px;line-height:1.35;color:#243272;margin:0}.reviewQuotes footer{font-size:10px;color:#72819c;margin-top:3px}.reviewFallback{font-size:12px;color:#64748b}.moreReviews,.googleLink{display:inline-flex;gap:6px;align-items:center;margin:8px 15px 0 0;border:0;background:none;color:#041282;font-size:11px;font-weight:700}.faqs .kicker{margin-bottom:5px}.faq{border:1px solid #e0e5ef;border-bottom:0}.faq:last-child{border-bottom:1px solid #e0e5ef}.faq>summary{display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px;border:0;background:#fff;text-align:left;color:#162675;padding:6px 8px;font-size:11px}.faq>summary svg{flex-shrink:0}.plusOpen{transform:rotate(45deg)}.faq>p{font-size:11px;line-height:1.5;padding:2px 9px 9px;margin:0;background:#f7f9fc}
+
+
+
+.bottomCta{display:flex;align-items:center;gap:19px;min-height:103px;background:var(--r);color:white;padding:15px max(30px,calc((100vw - 1330px)/2 + 30px))}.bottomWrench{flex-shrink:0}.bottomMessage{flex:1}.bottomMessage h2{font-size:23px;margin:0 0 7px;color:white;white-space:nowrap}.bottomMessage p{font-size:12px;margin:0}.bottomCta>button{display:flex;align-items:center;gap:10px;flex-shrink:0;padding:9px 18px;border:0;background:white;color:var(--r);border-radius:35px}.bottomCta>button span{display:flex;flex-direction:column;align-items:flex-start}.bottomCta>button strong{font-size:17px}.bottomCta>button small{font-size:9px;white-space:nowrap}.bottomNumbers{display:flex;flex-direction:column;gap:3px;flex-shrink:0}.bottomNumbers>a{color:white;display:flex;align-items:center;gap:7px;white-space:nowrap;font-size:19px;font-weight:800}
+
+
+
+.modalOverlay{position:fixed;inset:0;z-index:1500;display:grid;place-items:center;padding:20px;background:#041b3dd6}.modal{width:min(100%,420px);position:relative;background:white;color:var(--n);border-radius:21px;padding:33px 24px;text-align:center;box-shadow:0 15px 50px #0005}.modalClose{position:absolute;top:12px;right:12px;background:#eef4fa;border:0;border-radius:50%;height:34px;width:34px;display:grid;place-items:center}.modalIcon{color:var(--r)}.modal h2{font-size:24px;line-height:1.2;margin:10px 0}.modal p{color:#607089;font-size:14px;margin:0 0 20px}.modal>a{display:flex;align-items:center;justify-content:space-between;gap:15px;background:var(--r);border-radius:12px;color:white;font-size:20px;font-weight:800;padding:15px;margin:9px 0}.modal>small{display:block;font-weight:750;margin-top:18px;font-size:11px;letter-spacing:1px}
+
+
+
+@media(max-width:980px){.brand{flex-basis:48%;padding:8px 13px}.headerRight{padding-left:25px;gap:10px}.emergencyInfo>svg{width:43px;height:43px}.emergencyInfo strong{font-size:22px}.emergencyInfo small{font-size:8px}.topContact>a{font-size:14px}.topCall{padding:6px 10px;font-size:12px}.heroContent{width:53%;padding-left:25px}.hero h1{font-size:clamp(30px,4.7vw,45px)}.heroCallout{transform:scale(.87);transform-origin:bottom right;right:8px}.bottomMessage h2{white-space:normal;font-size:20px}.bottomCta{gap:10px;padding:12px 20px}.bottomNumbers>a{font-size:14px}}
+
+
+
+@media(max-width:700px){.headerTop{min-height:70px;height:70px}.brand{flex:0 0 53%;padding:4px 7px}.brand img{max-height:62px;max-width:100%}.headerRight{padding:6px 6px 6px 13px;justify-content:space-between}.headerRight:before{left:-17px;width:22px;clip-path:polygon(0 0,5px 0,100% 100%,17px 100%)}.headerRight:after{display:none}.emergencyInfo{gap:5px}.emergencyInfo>svg{width:30px;height:30px;border-width:2px;padding:5px}.emergencyInfo strong{font-size:16px}.emergencyInfo span{font-size:6px}.emergencyInfo small{display:none}.topContact{gap:2px}.topCall{font-size:9px;gap:3px;padding:4px 6px}.topCall svg{width:11px;height:11px}.topContact>a{font-size:9px;gap:3px}.topContact>a svg{width:10px;height:10px}.nav{height:49px;gap:0;padding:0 3px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}.nav>a,.areasNav>summary{font-size:clamp(8px,2.2vw,12px);padding:0 1px}.areasNav>summary{width:100%}.nav svg{width:10px;height:10px}.hero{height:auto;min-height:540px;display:flex;flex-direction:column;justify-content:flex-start}.heroPhoto{inset:0 0 0 25%;background-position:55% center}.heroShade{background:linear-gradient(90deg,#052b60 0%,#052b60 52%,rgba(5,43,96,.92) 59%,rgba(5,43,96,.3) 85%)}.heroContent{width:77%;height:auto;min-height:350px;padding:26px 14px 20px 20px;max-width:none}.eyebrowLight{font-size:10px}.hero h1{font-size:clamp(35px,8.7vw,49px);line-height:.99;margin:11px 0 15px}.heroContent>p{font-size:13px;line-height:1.4;max-width:335px}.heroCall{padding:10px 12px;min-width:215px;margin-top:10px}.heroCall strong{font-size:18px}.heroCall small{font-size:9px}.heroCallout{position:relative;align-self:flex-end;right:12px;bottom:auto;margin:4px 0 14px;transform:none;padding:9px 12px;gap:8px}.heroCallout>svg{width:39px;height:39px;padding:7px}.heroCallout strong{font-size:17px}.heroCallout b{font-size:14px}.heroCallout small{font-size:9px}.trustBar{padding:0;min-height:100px}.trustBar>div{flex-direction:column;text-align:center;gap:6px;padding:12px 3px}.trustBar svg{width:27px;height:27px}.trustBar strong{font-size:clamp(9px,2.6vw,12px);line-height:1.2}.trustBar small{font-size:clamp(8px,2.15vw,10px);line-height:1.2}.services{padding:27px 14px 25px}.services h2{font-size:24px}.sectionIntro{font-size:13px;line-height:1.5;margin:9px 0 16px}.serviceCards{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.serviceCard{flex:0 0 72%;scroll-snap-align:start}.serviceCard>img{height:145px}.serviceCard h3{font-size:15px}.serviceCard p{font-size:12px}.serviceCard>div{min-height:102px}.about{grid-template-columns:1fr;padding:0 16px 24px}.about h2,.nearby h2{font-size:26px}.aboutCopy>p:not(.kicker){font-size:14px;line-height:1.5}.about li{font-size:13px;margin:8px 0}.vanPhoto{min-height:240px}.nearby{grid-template-columns:1fr;padding:22px 15px;gap:18px}.areaPills{grid-template-columns:repeat(2,minmax(0,1fr))}.areaPills span{font-size:12px}.cityPhoto{height:130px}.nearbyFeature h3{font-size:16px}.nearbyFeature>p{font-size:13px}.lowerColumns{grid-template-columns:1fr;gap:26px;padding:24px 16px}.reviews h2{font-size:23px}.reviewQuotes p{font-size:13px}.reviewQuotes footer{font-size:11px}.faq>summary{font-size:13px;min-height:42px;padding:10px}.faq>p{font-size:13px}.bottomCta{flex-wrap:wrap;gap:12px;padding:21px 16px}.bottomWrench{width:38px;height:38px}.bottomMessage{flex:1 1 calc(100% - 60px)}.bottomMessage h2{font-size:22px}.bottomMessage p{font-size:13px}.bottomCta>button{flex:1;justify-content:center}.bottomNumbers{flex:1}.bottomNumbers>a{font-size:14px}}
+
+
+
+@media(max-width:380px){.topContact>a{font-size:8px}.topCall{font-size:8px}.emergencyInfo>svg{width:27px;height:27px}.emergencyInfo strong{font-size:14px}.heroContent{width:85%}.hero h1{font-size:35px}.heroContent>p{font-size:12px}}
+
+
+
+@media(prefers-reduced-motion:reduce){.page *{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+
+
+
+
+
+
+/* ============================================================
+
+
+
+   MOBILE REBUILD — Bicester only. The homepage is NOT affected.
+
+
+
+   This replaces the too-wide mobile header and cramped hero.
+
+
+
+   ============================================================ */
+
+
+
+@media (max-width: 700px) {
+
+
+
+  .page { width:100%; max-width:100%; overflow-x:clip; }
+
+
+
+  .page img { max-width:100%; }
+
+
+
+  .siteHeader { width:100%; max-width:100%; }
+
+
+
+  .headerTop { display:grid; grid-template-columns:47% 53%; width:100%; height:91px; min-height:91px; }
+
+
+
+  .brand { flex:auto; width:100%; min-width:0; padding:8px 7px 8px 12px; }
+
+
+
+  .brand img { width:100%; height:auto; max-height:77px; object-fit:contain; object-position:left center; }
+
+
+
+  .headerRight { min-width:0; gap:5px; padding:9px 8px 9px 16px; justify-content:center; flex-direction:column; align-items:center; }
+
+
+
+  .headerRight::before { left:-14px; width:20px; }
+
+
+
+  .headerRight::after { display:none; }
+
+
+
+  .emergencyInfo { gap:7px; justify-content:center; }
+
+
+
+  .emergencyInfo > svg { width:31px; height:31px; padding:5px; border-width:2px; }
+
+
+
+  .emergencyInfo strong { font-size:20px; }
+
+
+
+  .emergencyInfo span { font-size:8px; letter-spacing:0; }
+
+
+
+  .emergencyInfo small { display:none; }
+
+
+
+  .topContact { width:100%; align-items:center; }
+
+
+
+  .topCall { padding:7px 15px; font-size:12px; border-radius:50px; }
+
+
+
+  .topCall svg { width:13px; height:13px; }
+
+
+
+  .topContact > a { display:none; } /* Both telephone numbers remain in the hero call-out and footer. */
+
+
+
+  .nav { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:0; height:51px; padding:0 4px; width:100%; }
+
+
+
+  .nav > a, .areasNav>summary { font-size:clamp(9px,2.55vw,12px); min-width:0; font-weight:800; padding:0 1px; }
+
+
+
+  .nav svg { width:9px; height:9px; }
+
+
+
+  .areasNav { min-width:0; }
+
+
+
+  .areasNav>summary { justify-content:center; gap:2px; }
+
+
+
+  .areasDropdown { left:0; width:min(205px,85vw); }
+
+
+
+
+
+
+
+  .trustBar { width:100%; grid-template-columns:repeat(4,minmax(0,1fr)); min-height:111px; }
+
+
+
+  .trustBar > div { min-width:0; gap:7px; padding:14px 3px; }
+
+
+
+  .trustBar svg { width:27px; height:27px; }
+
+
+
+  .trustBar strong { font-size:clamp(9px,2.45vw,12px); }
+
+
+
+  .trustBar small { font-size:clamp(8px,2vw,10px); }
+
+
+
+  .services,.about,.nearby,.lowerColumns { width:100%; max-width:100%; }
+
+
+
+  .serviceCards { max-width:100%; }
+
+
+
+  .serviceCard { flex:0 0 min(74vw,285px); }
+
+
+
+  .bottomCta { min-width:0; }
+
+
+
+  .bottomMessage { min-width:0; }
+
+
+
+}
+
+
+
+@media (max-width: 360px) {
+
+
+
+  .headerTop { grid-template-columns:46% 54%; }
+
+
+
+  .brand { padding-left:7px; }
+
+
+
+  .headerRight { padding-left:12px; padding-right:5px; }
+
+
+
+  .emergencyInfo > svg { width:27px; height:27px; }
+
+
+
+  .emergencyInfo strong { font-size:18px; }
+
+
+
+  .emergencyInfo span { font-size:7px; }
+
+
+
+  .nav > a, .areasNav>summary { font-size:9px; }
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+/* Compact Bicester mobile hero: side-by-side, no forced empty height. */
+
+
+
+@media (max-width:700px) {
+
+
+
+  .hero {
+
+
+
+    position:relative;
+
+
+
+    display:block;
+
+
+
+    height:340px;
+
+
+
+    min-height:0;
+
+
+
+    max-height:none;
+
+
+
+    overflow:hidden;
+
+
+
+    isolation:isolate;
+
+
+
+    background:#052b60;
+
+
+
+  }
+
+
+
+  .heroPhoto {
+
+
+
+    position:absolute;
+
+
+
+    display:block;
+
+
+
+    inset:0 0 0 43%;
+
+
+
+    width:auto;
+
+
+
+    height:100%;
+
+
+
+    min-height:0;
+
+
+
+    background-size:cover;
+
+
+
+    background-position:55% center;
+
+
+
+    z-index:0;
+
+
+
+  }
+
+
+
+  .heroShade {
+
+
+
+    display:block;
+
+
+
+    position:absolute;
+
+
+
+    inset:0;
+
+
+
+    z-index:1;
+
+
+
+    background:linear-gradient(90deg,#052b60 0%,#052b60 39%,rgba(5,43,96,.95) 44%,rgba(5,43,96,.63) 53%,rgba(5,43,96,.12) 68%,transparent 78%);
+
+
+
+    pointer-events:none;
+
+
+
+  }
+
+
+
+  .heroContent {
+
+
+
+    display:flex;
+
+
+
+    flex-direction:column;
+
+
+
+    justify-content:flex-start;
+
+
+
+    position:relative;
+
+
+
+    z-index:2;
+
+
+
+    width:51%;
+
+
+
+    max-width:none;
+
+
+
+    height:auto;
+
+
+
+    min-height:0;
+
+
+
+    padding:13px 3px 12px 14px;
+
+
+
+    background:transparent;
+
+
+
+    color:#fff;
+
+
+
+  }
+
+
+
+  .eyebrowLight {font-size:clamp(8px,2vw,10px);line-height:1.25;letter-spacing:.15px}
+
+
+
+  .hero h1 {font-size:clamp(25px,6.8vw,31px);line-height:1.00;letter-spacing:-.7px;margin:9px 0 12px}
+
+
+
+  .heroContent > p {font-size:clamp(10px,2.55vw,11px);line-height:1.37;max-width:none;margin:0 0 11px}
+
+
+
+  .heroCall {display:flex;min-width:0;width:100%;min-height:44px;margin:0;padding:7px 7px;gap:5px;border-radius:26px}
+
+
+
+  .heroCall > svg:first-child {width:18px;height:18px;flex:0 0 18px}
+
+
+
+  .heroCall strong {font-size:clamp(13px,3.5vw,16px)}
+
+
+
+  .heroCall small {font-size:clamp(7px,1.75vw,9px);white-space:normal}
+
+
+
+  .heroCall .ctaArrow {width:13px;height:13px;flex-shrink:0;margin-left:auto}
+
+
+
+  .heroCallout {position:absolute;z-index:3;left:auto;right:6px;bottom:67px;display:flex;align-items:flex-start;width:47%;max-width:none;margin:0;padding:9px 6px;gap:5px;transform:none;border-radius:11px}
+
+
+
+  .heroCallout > svg {width:25px;height:25px;flex:0 0 25px;padding:4px;border-width:2px}
+
+
+
+  .heroCallout > span {min-width:0;gap:3px}
+
+
+
+  .heroCallout strong {font-size:clamp(11px,3.1vw,15px);white-space:nowrap}
+
+
+
+  .heroCallout small {font-size:clamp(6px,1.55vw,8px);white-space:nowrap}
+
+
+
+  .heroCallout b {gap:3px;font-size:clamp(10px,2.65vw,13px);white-space:nowrap}
+
+
+
+  .heroCallout b svg {width:11px;height:11px;flex-shrink:0}
+
+
+
+}
+
+
+
+@media(max-width:380px) {
+
+
+
+  .hero {height:380px}
+
+
+
+  .heroContent {width:52%;padding-left:10px;padding-right:2px}
+
+
+
+  .hero h1 {font-size:24px}
+
+
+
+  .heroContent > p {font-size:9.5px}
+
+
+
+  .heroCallout {width:48%;right:4px;padding:8px 4px}
+
+
+
+}
+
+
+
+@media (max-width: 700px) {
+
+  .heroCall {
+
+    width: 85%;
+
+    min-width: 0;
+
+    min-height: 38px;
+
+    padding: 5px 9px;
+
+  }
+
+
+
+  .heroCall strong {
+
+    font-size: 14px;
+
+  }
+
+
+
+  .heroCall small {
+
+    font-size: 8px;
+
+  }
+
+}
+
+
+
+  .heroCallout {
+
+    bottom: 15px;
+
+  }
+
+
+
+  /* OXFORD MOBILE — LARGER HERO PARAGRAPH */
+
+
+
+@media (max-width: 700px) {
+
+  .heroContent > p {
+
+    font-size: 13px;
+
+    line-height: 1.4;
+
+  }
+
+}
+
+
+
+
+
+/* OXFORD MOBILE — RIGHT RED CALLOUT */
+
+
+
+@media (max-width: 700px) {
+
+
+
+  /* Make the red box slightly smaller */
+
+  .heroCallout {
+
+    width: 38s% !important;
+
+    padding: 7px 5px !important;
+
+    gap: 4px !important;
+
+  }
+
+
+
+  /* Push the text towards the right */
+
+  .heroCallout > span {
+
+    margin-left: 20px;
+
+    align-items: flex-start;
+
+    text-align: left;
+
+  }
+
+
+
+  /* Make the text fit in the smaller box */
+
+  .heroCallout strong {
+
+    font-size: 12px;
+
+  }
+
+
+
+  .heroCallout b {
+
+    font-size: 11px;
+
+  }
+
+
+
+}
+
+
+
+
+
+/* =========================================
+
+   OXFORD HEADER — WIDTH AND ALIGNMENT FIX
+
+   ========================================= */
+
+
+
+/* Prevent the header from stretching the page */
+
+.page {
+
+  width: 100%;
+
+  max-width: 100%;
+
+  overflow-x: clip;
+
+}
+
+
+
+.siteHeader {
+
+  width: 100%;
+
+  max-width: 100%;
+
+  overflow: visible;
+
+}
+
+
+
+/* DESKTOP HEADER */
+
+.headerTop {
+
+  display: grid;
+
+  grid-template-columns: minmax(0, 54%) minmax(0, 46%);
+
+  width: 100%;
+
+  max-width: 1440px;
+
+  margin: 0 auto;
+
+}
+
+
+
+.brand,
+
+.headerRight {
+
+  min-width: 0;
+
+  width: 100%;
+
+  flex: none;
+
+}
+
+
+
+.brand img {
+
+  max-width: 100%;
+
+  height: auto;
+
+}
+
+
+
+.headerRight {
+
+  box-sizing: border-box;
+
+}
+
+
+
+.emergencyInfo,
+
+.topContact {
+
+  min-width: 0;
+
+}
+
+
+
+/* NAVIGATION */
+
+.nav {
+
+  width: 100%;
+
+  max-width: 100%;
+
+  box-sizing: border-box;
+
+}
+
+
+
+/* =========================================
+
+   MOBILE — COMPACT, BALANCED HEADER
+
+   ========================================= */
+
+
+
+@media (max-width: 700px) {
+
+
+
+  .headerTop {
+
+    grid-template-columns: minmax(0, 45%) minmax(0, 55%);
+
+    height: 92px;
+
+    min-height: 92px;
+
+  }
+
+
+
+  .brand {
+
+    padding: 7px 8px;
+
+    justify-content: center;
+
+  }
+
+
+
+  .brand img {
+
+    width: 100%;
+
+    max-width: 180px;
+
+    max-height: 78px;
+
+    object-fit: contain;
+
+    object-position: center;
+
+  }
+
+
+
+  .headerRight {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 5px;
+
+    padding: 6px 5px 6px 12px;
+
+  }
+
+
+
+  .emergencyInfo {
+
+    gap: 6px;
+
+  }
+
+
+
+  .emergencyInfo > svg {
+
+    width: 30px;
+
+    height: 30px;
+
+    flex-shrink: 0;
+
+  }
+
+
+
+  .emergencyInfo strong {
+
+    font-size: 19px;
+
+  }
+
+
+
+  .emergencyInfo span {
+
+    font-size: 7px;
+
+  }
+
+
+
+  .topContact {
+
+    align-items: center;
+
+  }
+
+
+
+  .topCall {
+
+    font-size: 11px;
+
+    padding: 6px 12px;
+
+  }
+
+
+
+  .nav {
+
+    display: grid;
+
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+
+    gap: 0;
+
+    height: 46px;
+
+    padding: 0 4px;
+
+  }
+
+
+
+  .nav > a,
+
+  .areasNav>summary {
+
+    min-width: 0;
+
+    font-size: clamp(9px, 2.45vw, 12px);
+
+    white-space: nowrap;
+
+  }
+
+}
+
+
+
+/* MEDIUM SCREENS — KEEP HEADER CONTENT INSIDE */
+
+@media (min-width: 701px) and (max-width: 1100px) {
+
+
+
+  .headerRight {
+
+    gap: 8px;
+
+    padding-right: 10px;
+
+    padding-left: 20px;
+
+  }
+
+
+
+  .emergencyInfo strong {
+
+    font-size: 22px;
+
+  }
+
+
+
+  .topContact > a {
+
+    font-size: 13px;
+
+  }
+
+
+
+  .topCall {
+
+    font-size: 12px;
+
+    padding: 7px 12px;
+
+  }
+
+}
+
+
+
+
+
+/* OXFORD HEADER — RED ARROW DIVIDER FIX ONLY */
+
+
+
+.headerRight {
+
+  position: relative;
+
+}
+
+
+
+.headerRight::before {
+
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+
+  bottom: 0;
+
+  left: -24px;
+
+  width: 30px;
+
+  height: 100%;
+
+  background: #f3132c;
+
+  clip-path: polygon(0 0, 9px 0, 100% 100%, 21px 100%);
+
+  pointer-events: none;
+
+}
+
+
+
+.headerRight::after {
+
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+
+  bottom: 0;
+
+  left: -17px;
+
+  width: 23px;
+
+  height: 100%;
+
+  background: #062e64;
+
+  clip-path: polygon(0 0, 7px 0, 100% 100%, 16px 100%);
+
+  pointer-events: none;
+
+}
+
+
+
+/* MOBILE — SMALLER ARROW */
+
+@media (max-width: 700px) {
+
+  .headerRight::before {
+
+    left: -15px;
+
+    width: 20px;
+
+    clip-path: polygon(0 0, 5px 0, 100% 100%, 15px 100%);
+
+  }
+
+
+
+  .headerRight::after {
+
+    left: -10px;
+
+    width: 15px;
+
+    clip-path: polygon(0 0, 5px 0, 100% 100%, 10px 100%);
+
+  }
+
+}
+
+
+
+
+
+/* =========================================
+
+   OXFORD HEADER — CLEAN RED DIAGONAL
+
+   ========================================= */
+
+
+
+/* Keep the existing navy header */
+
+.headerRight {
+
+  position: relative;
+
+}
+
+
+
+/* White triangle to create the angled edge */
+
+.headerRight::before {
+
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+
+  bottom: 0;
+
+  left: 0;
+
+  right: auto;
+
+  width: 40px;
+
+  height: 100%;
+
+  background: #ffffff;
+
+  clip-path: polygon(
+
+    0 0,
+
+    0 100%,
+
+    80% 100%
+
+  );
+
+  pointer-events: none;
+
+  z-index: 1;
+
+}
+
+
+
+/* Single clean red stripe along the diagonal */
+
+.headerRight::after {
+
+  content: "";
+
+  display: block;
+
+  position: absolute;
+
+  top: 0;
+
+  bottom: 0;
+
+  left: 0;
+
+  right: auto;
+
+  width: 40px;
+
+  height: 100%;
+
+  background: #f3132c;
+
+  clip-path: polygon(
+
+    0 0,
+
+    20% 0,
+
+    100% 100%,
+
+    80% 100%
+
+  );
+
+  pointer-events: none;
+
+  z-index: 2;
+
+}
+
+
+
+/* Smaller diagonal on phones */
+
+@media (max-width: 700px) {
+
+
+
+  .headerRight::before,
+
+  .headerRight::after {
+
+    width: 20px;
+
+  }
+
+
+
+}
+
+
+
+
+
+/* OXFORD HEADER — EXTEND NAVY PANEL LEFT */
+
+
+
+@media (min-width: 701px) {
+
+
+
+  /* Desktop: move divider and navy panel left */
+
+  .headerTop {
+
+    grid-template-columns: minmax(0, 44%) minmax(0, 70%);
+
+  }
+
+
+
+}
+
+
+
+@media (max-width: 700px) {
+
+
+
+  /* Mobile: move divider slightly left */
+
+  .headerTop {
+
+    grid-template-columns: minmax(0, 42%) minmax(0, 58%);
+
+  }
+
+
+
+}
+
+
+
+
+/* GOOGLE RATING BADGE UNDER RED HERO CALLOUT */
+
+.heroRatingBadge {
+  position: absolute;
+  z-index: 3;
+  right: 2.8%;
+  bottom: 10px;
+  width: 245px;
+  max-width: 47%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 8px 10px;
+  border: 1px solid #dfe6ef;
+  border-radius: 11px;
+  background: #f4f7fc;
+  color: #062e64;
+  text-align: center;
+  box-shadow: 0 3px 10px rgba(0,0,0,.12);
+}
+
+.heroRatingStars .stars {
+  justify-content: center;
+}
+
+.heroRatingStars .stars svg {
+  width: 14px;
+  height: 14px;
+}
+
+.heroRatingBadge strong {
+  font-size: 12px;
+  line-height: 1.2;
+}
+
+.heroRatingBadge > span {
+  color: #52647c;
+  font-size: 10px;
+}
+
+/* DESKTOP */
+@media (min-width: 701px) {
+  .hero .heroCallout {
+    bottom: 76px;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 700px) {
+  .heroRatingBadge {
+    right: 6px;
+    bottom: 8px;
+    width: 47%;
+    max-width: 47%;
+    padding: 7px 3px;
+    gap: 2px;
+  }
+
+  .heroRatingStars .stars svg {
+    width: 12px;
+    height: 12px;
+  }
+
+  .heroRatingBadge strong {
+    font-size: 10px;
+  }
+
+  .heroRatingBadge > span {
+    font-size: 9px;
+  }
+
+  .hero .heroCallout {
+    bottom: 72px;
+  }
+}
+
+
+/* EXTRA GAP BETWEEN RED CALLOUT AND GOOGLE RATING */
+/* Desktop */
+@media (min-width: 701px) {
+  .hero .heroCallout {
+    bottom: 105px !important;
+  }
+}
+
+/* Mobile */
+@media (max-width: 700px) {
+  .hero .heroCallout {
+    bottom: 100px !important;
+  }
+}
+
+
+/* BICESTER WHATSAPP HERO BUTTON */
+.heroWhatsApp {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: fit-content;
+  min-height: 35px;
+  margin-top: 9px;
+  padding: 7px 14px;
+  border-radius: 25px;
+  background: #16844b;
+  color: white;
+  font-size: 12px;
+  font-weight: 800;
+  text-decoration: none;
+  line-height: 1.2;
+  position: relative;
+  z-index: 4;
+}
+
+.heroWhatsApp:hover {
+  background: #116b3d;
+}
+
+.heroWhatsApp svg {
+  flex-shrink: 0;
+}
+
+@media (max-width: 700px) {
+  .heroWhatsApp {
+    width: fit-content;
+    min-height: 33px;
+    margin-top: 7px;
+    padding: 7px 12px;
+    font-size: 11px;
+  }
+
+  .heroWhatsApp svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+/* Extra space for WhatsApp on desktop only */
+@media (min-width: 981px) {
+  .hero {
+    height: 425px;
+  }
+}
+
+
+/* DESKTOP SPLIT HEADER LOGO */
+.desktopBrandSplit {
+  display: none;
+}
+
+@media (min-width: 981px) {
+  .brand > img {
+    display: none;
+  }
+
+  .brand .desktopBrandSplit {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 14px;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .brand .desktopBrandSplit img:first-child {
+    display: block;
+    width: 145px;
+    max-width: 30%;
+    height: auto;
+    max-height: 108px;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+
+  .brand .desktopBrandSplit img:last-child {
+    display: block;
+    width: 355px;
+    max-width: calc(70% - 14px);
+    height: auto;
+    max-height: 108px;
+    object-fit: contain;
+    object-position: left center;
+  }
+}
+
+/* MOBILE SPLIT HEADER LOGO - FIVE LOCATION PAGES */
+@media (max-width: 700px) {
+
+  /* FORCE THE ACTUAL HEADER SPLIT: 70% WHITE / 30% NAVY */
+  .headerTop {
+    display: grid !important;
+    grid-template-columns: 63.5% 36.5% !important;
+    width: 100% !important;
+  }
+
+  .brand {
+    width: 100% !important;
+    min-width: 0 !important;
+    padding: 2px 4px !important;
+    overflow: hidden;
+  }
+
+  .headerRight {
+    width: 100% !important;
+    min-width: 0 !important;
+    padding: 4px 3px 4px 7px !important;
+  }
+
+  /* SHOW THE SPLIT LOGO, NOT THE ORIGINAL COMBINED IMAGE */
+  .brand > img {
+    display: none !important;
+  }
+
+  .brand .desktopBrandSplit {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 5px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  /* BIGGER HOUSE */
+  .brand .desktopBrandSplit img:first-child {
+    display: block !important;
+    flex: 0 0 33% !important;
+    width: 33% !important;
+    max-width: 33% !important;
+    max-height: 84px !important;
+    height: auto !important;
+    object-fit: contain !important;
+  }
+
+  /* BIGGER WORDING TO FILL REMAINING WHITE SPACE */
+  .brand .desktopBrandSplit img:last-child {
+    display: block !important;
+    flex: 1 1 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    max-height: 84px !important;
+    height: auto !important;
+    object-fit: contain !important;
+    object-position: left center !important;
+  }
+
+  /* FIT THE EXISTING 24/7 CONTROLS IN THE NARROWER NAVY AREA */
+  .headerRight .emergencyInfo {
+    min-width: 0 !important;
+    gap: 3px !important;
+  }
+
+  .headerRight .emergencyInfo > svg {
+    width: 22px !important;
+    height: 22px !important;
+    padding: 3px !important;
+    flex-shrink: 0 !important;
+  }
+
+  .headerRight .emergencyInfo strong {
+    font-size: 15px !important;
+  }
+
+  .headerRight .emergencyInfo span {
+    font-size: 6px !important;
+    white-space: normal !important;
+  }
+
+  .headerRight .topCall {
+    font-size: 9px !important;
+    padding: 5px 6px !important;
+    gap: 3px !important;
+  }
+
+  .headerRight .topCall svg {
+    width: 11px !important;
+    height: 11px !important;
+  }
+}
+
+
+/* LOCATION HERO CALLOUT TOP POSITION */
+
+/* Desktop */
+@media (min-width: 701px) {
+  .heroCallout {
+    top: 20px !important;
+    bottom: auto !important;
+    height: max-content !important;
+    min-height: 0 !important;
+    align-self: flex-start !important;
+  }
+}
+
+/* Mobile */
+@media (max-width: 700px) {
+  .heroCallout {
+    top: 15px !important;
+    bottom: auto !important;
+    height: max-content !important;
+    min-height: 0 !important;
+    align-self: flex-start !important;
+  }
+}
+
+
+/* LOCATION 1024PX HERO CONTENT FIT */
+@media (min-width: 981px) and (max-width: 1100px) {
+  .hero {
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: hidden;
+  }
+
+  .heroContent {
+    height: auto !important;
+    min-height: 0 !important;
+    padding-top: 18px !important;
+    padding-bottom: 18px !important;
+  }
+
+  .hero h1 {
+    font-size: clamp(32px, 3.5vw, 38px) !important;
+    line-height: 1.02 !important;
+  }
+
+  .heroContent > p {
+    margin-bottom: 10px !important;
+  }
+
+  .heroWhatsApp {
+    margin-bottom: 8px !important;
+  }
+}
+
+
+/* LARGE DESKTOP HERO HEADING WIDTH FIX */
+@media (min-width: 1800px) and (max-width: 2000px) {
+  .hero {
+    height: 430px !important;
+    min-height: 430px !important;
+  }
+
+  .heroContent {
+    width: 52% !important;
+    max-width: 760px !important;
+  }
+
+  .hero h1 {
+    font-size: 46px !important;
+    line-height: 1.03 !important;
+  }
+}
+
+/* =========================================
+   NAV ON PHONES
+   Seven tabs on one row, spaced to fit their text. "Recent Work"
+   stacks onto two lines so nothing gets squeezed.
+   ========================================= */
+
+@media (max-width: 700px) {
+  .nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: stretch;
+    gap: 0;
+    padding: 0 10px;
+  }
+
+  .nav > a,
+  .areasNav>summary {
+    flex: 0 0 auto;
+    min-width: 0;
+    padding: 0 3px;
+    font-size: clamp(10px, 2.7vw, 12.5px);
+  }
+
+  .areasNav {
+    flex: 0 0 auto;
+  }
+
+  /* Just wider than one word, so each word sits on its own line. */
+  .nav > a.navStack {
+    max-width: 4em;
+    line-height: 1.15;
+    text-align: center;
+    white-space: normal;
+  }
+}
+
+/* ===== Emergency Plumbing Solutions additions ===== */
+.areasNav>summary,.faq>summary{list-style:none;cursor:pointer}
+.areasNav>summary::-webkit-details-marker,.faq>summary::-webkit-details-marker{display:none}
+.faq[open]>summary svg{transform:rotate(45deg)}
+.faq>summary svg{transition:transform .2s}
+.areasNav .areasDropdown{max-height:70vh;overflow:auto;width:250px}
+.areasNav .areasDropdown a[aria-current="page"]{color:var(--r)}

@@ -1,0 +1,338 @@
+/* Emergency Plumbing Solutions additions to the shared design. */
+
+/* ---------- Text logo (shown until a logo is uploaded) ---------- */
+.epsWordmark {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  line-height: 0.95;
+  color: var(--navy, #062e64);
+  font-family: Arial, Helvetica, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: -0.5px;
+}
+.epsWordmark span {
+  font-size: clamp(13px, 1.7vw, 22px);
+  font-weight: 800;
+}
+.epsWordmark strong {
+  font-size: clamp(24px, 3.4vw, 46px);
+  font-weight: 900;
+  color: var(--red, #f3132c);
+}
+.epsWordmarkHero {
+  color: var(--navy, #062e64);
+  align-items: center;
+  text-align: center;
+  margin-bottom: 18px;
+}
+.epsWordmarkHero span {
+  font-size: clamp(16px, 2vw, 26px);
+}
+.epsWordmarkHero strong {
+  font-size: clamp(34px, 4.4vw, 62px);
+}
+.epsWordmarkTown span {
+  font-size: clamp(11px, 2.2vw, 24px);
+}
+.epsWordmarkTown strong {
+  font-size: clamp(20px, 4.4vw, 52px);
+}
+
+/* ---------- Empty photo slots ---------- */
+.epsEmptyImage,
+.epsCardPlaceholder {
+  background-color: #d9e3ee !important;
+  background-image: repeating-linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.55) 0 12px,
+    rgba(255, 255, 255, 0) 12px 24px
+  ) !important;
+}
+.epsCardPlaceholder {
+  display: block;
+  width: 100%;
+  height: 105px;
+}
+
+/* ---------- Area links on home/county pages ---------- */
+.epsAreaLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0 4px;
+}
+.epsAreaLinks a {
+  padding: 7px 13px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 30px;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.epsAreaLinks a:hover {
+  background: #fff;
+  color: var(--navy);
+}
+
+/* ---------- Contact section with form ---------- */
+.epsContactGrid {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 34px;
+  align-items: start;
+}
+.epsContactCopy h2 {
+  margin: 4px 0 10px;
+}
+.epsContactCopy p {
+  margin: 0 0 18px;
+}
+.epsContactNumbers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin-top: 16px;
+}
+.epsContactNumbers a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--navy);
+  font-weight: 800;
+  font-size: 17px;
+  text-decoration: none;
+}
+@media (max-width: 800px) {
+  .epsContactGrid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+}
+
+/* ---------- FAQs on home/county pages ---------- */
+.epsFaqList {
+  max-width: 860px;
+  margin: 20px auto 0;
+  border-top: 1px solid var(--border);
+}
+.epsFaqList details {
+  border-bottom: 1px solid var(--border);
+}
+.epsFaqList summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 4px;
+  font-weight: 800;
+  cursor: pointer;
+  list-style: none;
+}
+.epsFaqList summary::-webkit-details-marker {
+  display: none;
+}
+.epsFaqList details[open] summary svg {
+  transform: rotate(45deg);
+}
+.epsFaqList p {
+  margin: 0 4px 16px;
+  line-height: 1.55;
+}
+
+/* ---------- Areas menus (counties with towns) ---------- */
+.epsAreasDropdown {
+  width: 290px !important;
+  max-height: 70vh;
+  overflow: auto;
+}
+.epsAreasGroup + .epsAreasGroup {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid #e3e8ef;
+}
+.epsAreasCounty {
+  font-weight: 900 !important;
+  color: var(--red, #f3132c) !important;
+}
+.epsMobileCounty {
+  font-weight: 900;
+}
+.epsTownAreas > div + div {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid #e3e8ef;
+}
+
+.epsBackToCounty {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 10px 0 0 !important;
+  font-size: 13px;
+}
+.epsBackToCounty a {
+  color: inherit;
+  font-weight: 800;
+  text-decoration: underline;
+}
+
+/* ---------- Footer ---------- */
+.epsFooter {
+  background: #041d40;
+  color: #d4deeb;
+  padding: 30px 22px 18px;
+  font-size: 14px;
+}
+.epsFooterInner {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 24px;
+  max-width: 1240px;
+  margin: 0 auto;
+}
+.epsFooterBrand {
+  display: block;
+  margin-bottom: 6px;
+  color: #fff;
+  font-size: 17px;
+}
+.epsFooter p {
+  margin: 0 0 8px;
+  line-height: 1.45;
+}
+.epsFooter nav {
+  display: grid;
+  align-content: start;
+  gap: 7px;
+}
+.epsFooter a,
+.footerLinkButton {
+  color: #fff;
+  text-decoration: none;
+  font: inherit;
+  text-align: left;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.epsFooter a:hover,
+.footerLinkButton:hover {
+  text-decoration: underline;
+}
+.epsFooterPhones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+}
+.epsFooterPhones a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 800;
+}
+.epsFooterSmall {
+  max-width: 1240px;
+  margin: 20px auto 0 !important;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 12px;
+  opacity: 0.75;
+}
+@media (max-width: 760px) {
+  .epsFooterInner {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Cookie choice ---------- */
+.cookieBar {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  z-index: 3000;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #062e64;
+  color: #fff;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+  font-size: 14px;
+}
+.cookieBar p {
+  flex: 1 1 320px;
+  margin: 0;
+  line-height: 1.4;
+}
+.cookieBar a {
+  color: #fff;
+}
+.cookieBar div {
+  display: flex;
+  gap: 8px;
+}
+.cookieBar button {
+  min-height: 42px;
+  padding: 0 18px;
+  border-radius: 30px;
+  font-weight: 800;
+  font-size: 14px;
+}
+.cookieNo {
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  background: transparent;
+  color: #fff;
+}
+.cookieYes {
+  border: 0;
+  background: var(--red, #f3132c);
+  color: #fff;
+}
+
+/* ---------- Simple text pages (privacy, recent work) ---------- */
+.epsTextPage {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 40px 20px 60px;
+  line-height: 1.6;
+}
+.epsTextPage h1 {
+  margin: 0 0 18px;
+  font-size: clamp(30px, 5vw, 44px);
+  line-height: 1.05;
+}
+
+/* ---------- Photo credit (free-licence photos) ---------- */
+.epsPhotoCredit {
+  position: absolute;
+  right: 8px;
+  bottom: 6px;
+  z-index: 4;
+  max-width: 60%;
+  margin: 0;
+  padding: 2px 7px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.45);
+  color: rgba(255, 255, 255, 0.85);
+  font: 10px/1.4 Arial, Helvetica, sans-serif;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.epsPhotoCredit a {
+  color: inherit;
+  text-decoration: underline;
+}
+.hero > .epsPhotoCredit {
+  right: auto;
+  left: 8px;
+}

@@ -1,0 +1,724 @@
+/* =========================================
+   RECENT PLUMBING JOBS
+   Shared by the homepage and every town page.
+   Brand colours match globals.css.
+   ========================================= */
+
+.section {
+  --navy: #062e64;
+  --navy-dark: #052653;
+  --red: #f3132c;
+  --red-dark: #cf0c24;
+  --border: #dce2e9;
+  --light-blue: #f3f7fc;
+
+  padding: 46px 0 50px;
+  background: var(--light-blue);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  color: var(--navy);
+  font-family: Arial, Helvetica, sans-serif;
+  /* Clears the sticky site header when linked to as #recent-jobs. */
+  scroll-margin-top: 165px;
+}
+
+.section *,
+.section *::before,
+.section *::after {
+  box-sizing: border-box;
+}
+
+.inner {
+  width: min(1180px, calc(100% - 48px));
+  margin-inline: auto;
+}
+
+.kicker {
+  margin: 0 0 8px;
+  color: var(--red);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.title {
+  max-width: 900px;
+  margin: 0 auto 10px;
+  color: var(--navy);
+  font-size: clamp(25px, 3vw, 34px);
+  font-weight: 800;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.intro {
+  margin: 0 auto 28px;
+  color: #40546f;
+  font-size: 15px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+/* ---------- Cards ---------- */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  align-items: stretch;
+}
+
+/* One or two jobs: keep cards a sensible width and centred. */
+.grid[data-count="1"] {
+  grid-template-columns: minmax(0, 380px);
+  justify-content: center;
+}
+
+.grid[data-count="2"] {
+  grid-template-columns: repeat(2, minmax(0, 380px));
+  justify-content: center;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #ffffff;
+  box-shadow: 0 6px 18px rgba(6, 46, 100, 0.08);
+}
+
+.photoWrap {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: #e6ecf3;
+  border-bottom: 4px solid var(--red);
+}
+
+.photos {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  overflow: hidden;
+}
+
+.photos[data-multiple="true"] {
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  /* Sideways swipes move the photos; up/down still scrolls the page. */
+  touch-action: pan-x pan-y;
+  cursor: grab;
+}
+
+/* While dragging with a mouse, follow the pointer instead of snapping. */
+.photos[data-dragging="true"] {
+  scroll-snap-type: none;
+  cursor: grabbing;
+  user-select: none;
+}
+
+.photos[data-multiple="true"]:focus-visible {
+  outline: 3px solid #239bea;
+  outline-offset: -3px;
+}
+
+.photos[data-multiple="true"]::-webkit-scrollbar {
+  display: none;
+}
+
+.photos img {
+  flex: 0 0 100%;
+  min-width: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  display: block;
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+/* ---------- Photo arrows + dots ---------- */
+
+.photoArrow {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  display: grid;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 2px 8px rgba(5, 38, 83, 0.25);
+  color: var(--navy);
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition: opacity 0.15s ease, background-color 0.15s ease;
+}
+
+.photoArrow:hover {
+  background: #ffffff;
+}
+
+.photoArrow:disabled {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.photoArrow:focus-visible,
+.photoDots button:focus-visible {
+  outline: 3px solid #239bea;
+  outline-offset: 2px;
+}
+
+.photoPrev {
+  left: 10px;
+}
+
+.photoNext {
+  right: 10px;
+}
+
+.photoDots {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  z-index: 2;
+  display: flex;
+  gap: 4px;
+  transform: translateX(-50%);
+}
+
+/* Small dot drawn inside a bigger, easy-to-tap button. */
+.photoDots button {
+  display: grid;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.photoDots button::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.6);
+  box-shadow: 0 0 0 1px rgba(5, 38, 83, 0.35);
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.photoDots button[aria-current="true"]::before {
+  background: #ffffff;
+  transform: scale(1.25);
+}
+
+.emergency {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px;
+  border-radius: 4px;
+  background: var(--red);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.photoCount {
+  position: absolute;
+  z-index: 2;
+  top: 12px;
+  right: 12px;
+  padding: 5px 9px;
+  border-radius: 999px;
+  background: rgba(5, 38, 83, 0.82);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 18px 20px 16px;
+}
+
+.tag {
+  margin: 0 0 6px;
+  color: var(--red);
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.card h3 {
+  margin: 0 0 8px;
+  color: var(--navy);
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.location {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 0 0 12px;
+  color: #40546f;
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.location svg {
+  flex: none;
+  color: var(--red);
+}
+
+.description {
+  margin: 0 0 16px;
+  color: #26364d;
+  font-size: 14.5px;
+  line-height: 1.6;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.townLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  align-self: flex-start;
+  margin: -4px 0 14px;
+  color: var(--navy);
+  font-size: 13.5px;
+  font-weight: 800;
+  text-decoration: underline;
+  text-decoration-color: #9db3d0;
+  text-underline-offset: 3px;
+}
+
+.townLink:hover {
+  color: var(--red-dark);
+  text-decoration-color: currentColor;
+}
+
+.townLink:focus-visible {
+  outline: 3px solid #239bea;
+  outline-offset: 2px;
+}
+
+.completed {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: auto 0 0;
+  padding-top: 13px;
+  border-top: 1px solid var(--border);
+  color: var(--navy);
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.completed > span {
+  display: grid;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  place-items: center;
+  border-radius: 50%;
+  background: #12813f;
+  color: #ffffff;
+}
+
+.cardCta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
+  padding: 13px 20px;
+  background: var(--navy);
+  color: #ffffff;
+  font-size: 13.5px;
+  line-height: 1.3;
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+}
+
+.cardCta:hover {
+  background: var(--navy-dark);
+}
+
+.cardCta > span {
+  color: #d8e6f6;
+}
+
+.cardCta strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+/* ---------- Older jobs (fold-out) ---------- */
+
+.earlier {
+  margin-top: 22px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #ffffff;
+}
+
+.earlier summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 15px 20px;
+  color: var(--navy);
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  list-style: none;
+}
+
+.earlier summary::-webkit-details-marker {
+  display: none;
+}
+
+.earlier summary::after {
+  content: "+";
+  flex: none;
+  color: var(--red);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.earlier[open] summary::after {
+  content: "–";
+}
+
+.earlier summary > span {
+  flex: 1;
+}
+
+.earlier summary b {
+  flex: none;
+  min-width: 26px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: var(--light-blue);
+  font-size: 12px;
+  text-align: center;
+}
+
+.earlier ul {
+  margin: 0;
+  padding: 0 20px;
+  list-style: none;
+}
+
+.earlier li {
+  display: grid;
+  grid-template-columns: 132px minmax(0, 1fr);
+  gap: 16px;
+  padding: 16px 0;
+  border-top: 1px solid var(--border);
+}
+
+.earlier li img {
+  width: 132px;
+  height: 100px;
+  border-radius: 6px;
+  object-fit: cover;
+  display: block;
+}
+
+.earlier li h3 {
+  margin: 0 0 4px;
+  color: var(--navy);
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.earlier li .description {
+  margin: 0;
+  font-size: 14px;
+}
+
+.meta {
+  margin: 0 0 8px;
+  color: #40546f;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* ---------- Call band ---------- */
+
+.band {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 26px;
+  padding: 16px 22px;
+  border-radius: 10px;
+  background: var(--navy);
+  color: #ffffff;
+}
+
+.bandIcon {
+  flex: none;
+  color: #ffffff;
+}
+
+.band p {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+}
+
+.band strong {
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+}
+
+.band p span {
+  color: #d8e6f6;
+  font-size: 13.5px;
+}
+
+.bandCall {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 48px;
+  padding: 12px 22px;
+  border-radius: 6px;
+  background: var(--red);
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+}
+
+.bandCall:hover {
+  background: var(--red-dark);
+}
+
+.cardCta:focus-visible,
+.bandCall:focus-visible,
+.earlier summary:focus-visible {
+  outline: 3px solid #239bea;
+  outline-offset: 3px;
+}
+
+/* ---------- Tablet ---------- */
+
+@media (max-width: 980px) {
+  .grid,
+  .grid[data-count="2"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 701px) and (max-width: 980px) {
+
+  /* Three jobs on two columns: let the third span the row neatly. */
+  .grid[data-count="3"] .card:last-child {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .grid[data-count="3"] .card:last-child .photoWrap {
+    flex: 0 0 46%;
+    aspect-ratio: auto;
+    min-height: 240px;
+    border-bottom: 0;
+    border-right: 4px solid var(--red);
+  }
+
+  .grid[data-count="3"] .card:last-child .body {
+    flex: 1 1 50%;
+  }
+
+  .grid[data-count="3"] .card:last-child .cardCta {
+    flex: 0 0 100%;
+  }
+}
+
+/* ---------- Mobile: one card per row ---------- */
+
+@media (max-width: 700px) {
+  .section {
+    padding: 30px 0 32px;
+    scroll-margin-top: 125px;
+  }
+
+  .inner {
+    width: calc(100% - 28px);
+  }
+
+  .kicker {
+    font-size: 11px;
+  }
+
+  .title {
+    font-size: 24px;
+  }
+
+  .intro {
+    margin-bottom: 18px;
+    font-size: 13.5px;
+  }
+
+  .grid,
+  .grid[data-count="1"],
+  .grid[data-count="2"] {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .photoWrap {
+    aspect-ratio: 3 / 2;
+  }
+
+  .body {
+    padding: 15px 16px 14px;
+  }
+
+  .card h3 {
+    font-size: 18px;
+  }
+
+  .description {
+    font-size: 14px;
+  }
+
+  /* Big, easy tap target for someone with an active leak. */
+  .cardCta {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    padding: 13px 16px 15px;
+    text-align: center;
+  }
+
+  .cardCta strong {
+    justify-content: center;
+    min-height: 46px;
+    border-radius: 6px;
+    background: var(--red);
+    font-size: 15px;
+  }
+
+  .earlier summary {
+    padding: 14px 16px;
+    font-size: 14px;
+  }
+
+  .earlier ul {
+    padding: 0 16px;
+  }
+
+  .earlier li {
+    grid-template-columns: 84px minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .earlier li img {
+    width: 84px;
+    height: 84px;
+  }
+
+  .earlier li h3 {
+    font-size: 15px;
+  }
+
+  .band {
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 18px;
+    padding: 16px;
+  }
+
+  .bandIcon {
+    width: 30px;
+    height: 30px;
+  }
+
+  .band strong {
+    font-size: 16px;
+  }
+
+  .band p span {
+    font-size: 12.5px;
+  }
+
+  .bandCall {
+    flex: 1 1 100%;
+    min-height: 52px;
+    font-size: 17px;
+  }
+}
+
+/* Touch screens: swiping is the main way, so make arrows a bit smaller. */
+@media (hover: none) {
+  .photoArrow {
+    width: 32px;
+    height: 32px;
+  }
+
+  .photos[data-multiple="true"] {
+    cursor: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cardCta,
+  .bandCall,
+  .photoArrow,
+  .photoDots button::before {
+    transition: none;
+  }
+}

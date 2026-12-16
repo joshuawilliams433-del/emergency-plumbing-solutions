@@ -1,0 +1,283 @@
+/* =========================================
+   LOCAL GUIDE
+   Footer strip at the bottom of the homepage and every town page.
+   Brand navy with white text, so it reads as the site footer and
+   stays out of the way of the main content above it.
+   ========================================= */
+
+.section {
+  --navy: #062e64;
+  --navy-dark: #052653;
+  --red: #f3132c;
+  --line: rgba(255, 255, 255, 0.14);
+  --text: #d5e1f0;
+
+  position: relative;
+  padding: 44px 0 46px;
+  background: var(--navy-dark);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  line-height: 1.65;
+  scroll-margin-top: 165px;
+}
+
+/* Thin red line along the top, matching the site's red accents. */
+.section::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 4px;
+  background: var(--red);
+}
+
+.section *,
+.section *::before,
+.section *::after {
+  box-sizing: border-box;
+}
+
+.inner {
+  width: min(1180px, calc(100% - 48px));
+  margin-inline: auto;
+}
+
+/* ---------- Heading and introduction ---------- */
+
+.kicker {
+  margin: 0 0 8px;
+  color: #ff8b98;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+  line-height: 1.5;
+}
+
+.title {
+  margin: 0 0 16px;
+  color: #ffffff;
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.intro {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 40px;
+  align-items: start;
+}
+
+.intro p {
+  margin: 0;
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.subheading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 34px 0 16px;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+/* Rule running out to the right of each sub-heading. */
+.subheading::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+/* ---------- Common problems ---------- */
+
+.problems {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.problem {
+  padding: 16px 18px 18px;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--red);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.problem h4 {
+  margin: 0 0 8px;
+  color: #ffffff;
+  font-size: 14.5px;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.problem p {
+  margin: 0;
+  color: var(--text);
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+
+/* ---------- Emergency steps ---------- */
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.steps li {
+  position: relative;
+  min-height: 30px;
+  padding-left: 42px;
+  color: var(--text);
+  font-size: 13.5px;
+  line-height: 1.6;
+  counter-increment: step;
+}
+
+.steps li::before {
+  content: counter(step);
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--red);
+  color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 800;
+}
+
+/* ---------- Links to the other town pages ---------- */
+
+.towns {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  margin-top: 34px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+.towns h3 {
+  margin: 0;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.towns ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.towns a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 6px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  border-radius: 999px;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.towns a:hover {
+  border-color: var(--red);
+  background: var(--red);
+}
+
+.towns a:focus-visible {
+  outline: 3px solid #7cc4ff;
+  outline-offset: 3px;
+}
+
+/* ---------- Tablet ---------- */
+
+@media (max-width: 980px) {
+  .problems,
+  .steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---------- Mobile ---------- */
+
+@media (max-width: 700px) {
+  .section {
+    padding: 32px 0 34px;
+    scroll-margin-top: 125px;
+  }
+
+  .inner {
+    width: calc(100% - 28px);
+  }
+
+  .title {
+    margin-bottom: 12px;
+    font-size: 21px;
+  }
+
+  .intro {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .subheading {
+    margin: 28px 0 14px;
+    font-size: 15.5px;
+  }
+
+  .subheading::after {
+    display: none;
+  }
+
+  .problems,
+  .steps {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .problem {
+    padding: 14px 16px 16px;
+  }
+
+  .towns {
+    flex-direction: column;
+    align-items: flex-start;
+    margin-top: 28px;
+    padding-top: 22px;
+  }
+
+  .towns a {
+    min-height: 42px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .towns a {
+    transition: none;
+  }
+}

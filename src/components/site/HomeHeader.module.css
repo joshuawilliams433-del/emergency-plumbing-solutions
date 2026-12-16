@@ -1,0 +1,833 @@
+
+/* =========================================
+   OXFORDSHIRE PLUMBING SOLUTIONS
+   SHARED HEADER — HOMEPAGE & ESTATE AGENTS
+
+   Thin red diagonal.
+   Mobile navigation touch improvements.
+   Oxford location page remains unchanged.
+   ========================================= */
+
+.header {
+  --header-navy: #062e64;
+  --header-red: #f3132c;
+
+  position: relative;
+  z-index: 1000;
+  width: 100%;
+  background: #ffffff;
+  box-shadow: 0 1px 3px #082b6120;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.header *,
+.header *::before,
+.header *::after {
+  box-sizing: border-box;
+}
+
+.header a {
+  text-decoration: none;
+}
+
+/* =========================================
+   TOP HEADER
+   ========================================= */
+
+.headerTop {
+  position: relative;
+  display: grid;
+  grid-template-columns: 61% 39%;
+  width: 100%;
+  min-height: 116px;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* WHITE LOGO SECTION */
+
+.brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 8px 18px;
+  background: #ffffff;
+}
+
+.brandHouse {
+  display: block;
+  flex: 0 0 auto;
+  width: min(24%, 125px);
+  height: auto;
+  max-height: 100px;
+  object-fit: contain;
+}
+
+.brandWordmark {
+  display: block;
+  width: min(72%, 390px);
+  height: auto;
+  max-height: 100px;
+  object-fit: contain;
+}
+
+/* =========================================
+   NAVY 24/7 SECTION
+   ========================================= */
+
+.navyPanel {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  gap: 14px;
+  min-width: 0;
+  padding: 10px 12px 10px 27px;
+  background: var(--header-navy);
+  color: #ffffff;
+
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% 100%,
+    16px 100%
+  );
+}
+
+/* No duplicate dividers */
+
+.navyPanel::before,
+.navyPanel::after {
+  content: none;
+  display: none;
+}
+
+/* =========================================
+   SINGLE THIN RED DIAGONAL
+   ========================================= */
+
+.headerTop::after {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  bottom: 0;
+  left: calc(61% - 8px);
+  width: 24px;
+  height: 100%;
+  background: var(--header-red);
+
+  clip-path: polygon(
+    0 0,
+    8px 0,
+    24px 100%,
+    16px 100%
+  );
+
+  pointer-events: none;
+}
+
+/* =========================================
+   EMERGENCY INFORMATION
+   ========================================= */
+
+.emergencyInfo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.emergencyInfo > svg {
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  padding: 8px;
+  border: 3px solid #ffffff;
+  border-radius: 50%;
+  background: var(--header-red);
+  color: #ffffff;
+}
+
+.emergencyText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  color: #ffffff;
+}
+
+.emergencyText strong {
+  font-size: 29px;
+  line-height: 1;
+}
+
+.emergencyText span {
+  font-size: 9px;
+  white-space: nowrap;
+}
+
+.emergencyText small {
+  margin-top: 3px;
+  font-size: 8px;
+  white-space: nowrap;
+}
+
+/* =========================================
+   CALL NOW & WHATSAPP BUTTONS
+   ========================================= */
+
+.contactButtons {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.callNow,
+.whatsapp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 32px;
+  padding: 7px 13px;
+  border-radius: 30px;
+  color: #ffffff !important;
+  font-size: 11px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.callNow {
+  background: var(--header-red);
+}
+
+.whatsapp {
+  background: #0b9854;
+}
+
+.callNow svg,
+.whatsapp svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+.phoneNumbers {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.phoneNumbers a {
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+/* =========================================
+   NAVIGATION
+   ========================================= */
+
+.nav {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(14px, 2.8vw, 34px);
+  width: 100%;
+  height: 45px;
+  padding: 0 14px;
+  border-bottom: 1px solid #e3e9f2;
+  background: #ffffff;
+}
+
+.nav > a,
+.areasTrigger {
+  position: relative;
+  z-index: 11;
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--header-navy);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  white-space: nowrap;
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.nav > a:hover,
+.areasTrigger:hover {
+  color: var(--header-red);
+}
+
+.areasTrigger {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* =========================================
+   AREAS DROPDOWN
+   ========================================= */
+
+.areasDropdown {
+  position: fixed;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  width: 220px;
+  max-width: calc(100vw - 16px);
+  padding: 9px;
+  border: 1px solid #dfe7f2;
+  border-radius: 10px;
+  background: #ffffff;
+  box-shadow: 0 15px 28px #09285835;
+}
+
+.areasDropdown > strong {
+  padding: 9px;
+  color: #61728b;
+  font-size: 11px;
+  text-transform: uppercase;
+}
+
+.areasDropdown > a {
+  padding: 10px 9px;
+  border-radius: 6px;
+  color: #062e64;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.areasDropdown > a:hover {
+  background: #eef4fb;
+}
+
+/* =========================================
+   TABLETS
+   ========================================= */
+
+@media (min-width: 701px) and (max-width: 1100px) {
+
+  .headerTop {
+    grid-template-columns: 55% 45%;
+  }
+
+  .headerTop::after {
+    left: calc(55% - 8px);
+  }
+
+  .brand {
+    gap: 7px;
+    padding: 8px;
+  }
+
+  .navyPanel {
+    gap: 9px;
+    padding-left: 25px;
+  }
+
+  .emergencyInfo > svg {
+    width: 36px;
+    height: 36px;
+    padding: 6px;
+  }
+
+  .emergencyText strong {
+    font-size: 23px;
+  }
+
+  .phoneNumbers {
+    display: none;
+  }
+}
+
+/* =========================================
+   MOBILE
+   ========================================= */
+
+@media (max-width: 700px) {
+
+  /* HEADER PROPORTIONS */
+
+  .headerTop {
+    position: relative;
+    display: grid;
+    grid-template-columns: 63.5% 36.5%;
+    width: 100%;
+    height: 100px;
+    min-height: 100px;
+    max-height: 100px;
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  /* WHITE LOGO SECTION */
+
+  .brand {
+    justify-content: flex-start;
+    gap: 5px;
+    min-width: 0;
+    padding: 5px 4px;
+  }
+
+  .brandHouse {
+    width: 32%;
+    max-width: 32%;
+    max-height: 85px;
+    flex-shrink: 0;
+  }
+
+  .brandWordmark {
+    width: 66%;
+    max-width: 66%;
+    max-height: 85px;
+  }
+
+  /* NAVY SECTION */
+
+  .navyPanel {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 5px;
+    min-width: 0;
+    padding: 7px 4px 5px 11px;
+    background: var(--header-navy);
+
+    clip-path: polygon(
+      0 0,
+      100% 0,
+      100% 100%,
+      16px 100%
+    );
+  }
+
+  .navyPanel::before,
+  .navyPanel::after {
+    content: none;
+    display: none;
+  }
+
+  /* THIN RED DIAGONAL */
+
+  .headerTop::after {
+    content: "";
+    position: absolute;
+    z-index: 3;
+    top: 0;
+    bottom: 0;
+    left: calc(63.5% - 8px);
+    width: 24px;
+    height: 100%;
+    background: var(--header-red);
+
+    clip-path: polygon(
+      0 0,
+      8px 0,
+      24px 100%,
+      16px 100%
+    );
+
+    pointer-events: none;
+  }
+
+  /* 24/7 INFORMATION */
+
+  .emergencyInfo {
+    justify-content: center;
+    gap: 4px;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .emergencyInfo > svg {
+    width: 24px;
+    height: 24px;
+    padding: 4px;
+    border-width: 2px;
+  }
+
+  .emergencyText strong {
+    font-size: 17px;
+  }
+
+  .emergencyText span {
+    font-size: 6px;
+  }
+
+  .emergencyText small {
+    display: none;
+  }
+
+  /* CALL NOW & WHATSAPP */
+
+  .contactButtons {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    gap: 5px;
+  }
+
+  .callNow,
+  .whatsapp {
+    display: inline-flex;
+    width: 90%;
+    min-height: 24px;
+    padding: 4px 5px;
+    gap: 4px;
+    border-radius: 20px;
+    font-size: 9px;
+  }
+
+  .callNow svg,
+  .whatsapp svg {
+    width: 12px;
+    height: 12px;
+  }
+
+  .phoneNumbers {
+    display: none;
+  }
+
+  /* MOBILE NAVIGATION — TOUCH FIX */
+
+  .nav {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    gap: 0;
+    width: 100%;
+    height: 49px;
+    min-height: 49px;
+    padding: 0 6px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .nav > a,
+  .areasTrigger {
+    position: relative;
+    z-index: 11;
+    flex: 0 0 auto;
+    min-width: max-content;
+    height: 49px;
+    padding: 0 14px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0;
+    white-space: nowrap;
+    pointer-events: auto;
+    touch-action: manipulation;
+  }
+
+  .areasTrigger {
+    cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+}
+
+/* =========================================
+   SMALL PHONES
+   ========================================= */
+
+@media (max-width: 375px) {
+
+  .brand {
+    gap: 3px;
+  }
+
+  .emergencyText strong {
+    font-size: 15px;
+  }
+
+  .emergencyText span {
+    font-size: 5px;
+  }
+
+  .nav > a,
+  .areasTrigger {
+    padding: 0 11px;
+  }
+}
+
+/* =========================================
+   AREAS MENU — MOBILE LINK FIX
+
+   Desktop: regular dropdown button
+   Mobile: link opens full-screen popup
+
+   Does not affect header or red diagonal.
+   ========================================= */
+
+/* Desktop remains unchanged */
+
+.mobileAreasLink {
+  display: none !important;
+}
+
+.desktopAreasTrigger {
+  display: inline-flex;
+}
+
+.mobileAreasPopup {
+  display: none;
+}
+
+/* Mobile */
+
+@media (max-width: 700px) {
+
+  /* Hide the JavaScript button on phones */
+
+  .desktopAreasTrigger {
+    display: none !important;
+  }
+
+  /* Show a normal clickable link instead */
+
+  .mobileAreasLink {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    flex: 0 0 auto;
+    height: 49px;
+    padding: 0 14px;
+    color: #062e64;
+    font-size: 12px;
+    font-weight: 800;
+    white-space: nowrap;
+    position: relative;
+    z-index: 12;
+    pointer-events: auto;
+    touch-action: manipulation;
+  }
+
+  /*
+    Full-screen panel stays hidden until
+    the Areas link targets its ID.
+  */
+
+  .mobileAreasPopup {
+    display: none;
+  }
+
+  .mobileAreasPopup:target {
+    position: fixed;
+    inset: 0;
+    z-index: 2147483647;
+
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+
+    background: #ffffff;
+    color: #062e64;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+
+  /* Navy heading */
+
+  .mobileAreasTop {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    padding: 24px 20px;
+    padding-top: calc(24px + env(safe-area-inset-top));
+
+    background: #062e64;
+    color: #ffffff;
+  }
+
+  .mobileAreasEyebrow {
+    display: block;
+    margin-bottom: 7px;
+
+    color: #cadbf0;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+  }
+
+  .mobileAreasTop h2 {
+    margin: 0;
+    color: #ffffff;
+    font-size: 26px;
+    font-weight: 800;
+    line-height: 1.15;
+  }
+
+  .mobileAreasClose {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+
+    border: 2px solid #ffffff;
+    border-radius: 50%;
+
+    color: #ffffff;
+    text-decoration: none;
+  }
+
+  /* Location links */
+
+  .mobileAreasContent {
+    flex: 1;
+    padding: 24px 18px;
+  }
+
+  .mobileAreasContent p {
+    margin: 0 0 20px;
+    color: #52647c;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  .mobileAreasList {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+
+  .mobileAreaItem {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    min-height: 65px;
+    padding: 15px 16px;
+
+    border: 1px solid #dce5f0;
+    border-radius: 13px;
+
+    background: #f5f8fd;
+    color: #062e64;
+
+    font-size: 18px;
+    font-weight: 800;
+    text-decoration: none;
+  }
+
+  .mobileAreaItem svg {
+    flex-shrink: 0;
+    color: #f3132c;
+  }
+
+  .mobileAreaItem span {
+    flex: 1;
+  }
+
+  /* Bottom close button */
+
+  .mobileAreasFooter {
+    padding: 15px 18px;
+    padding-bottom:
+      calc(15px + env(safe-area-inset-bottom));
+
+    border-top: 1px solid #e2e8f0;
+    background: #ffffff;
+  }
+
+  .mobileAreasCloseBottom {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-height: 52px;
+
+    border-radius: 30px;
+
+    background: #f3132c;
+    color: #ffffff;
+
+    font-size: 16px;
+    font-weight: 900;
+    text-decoration: none;
+  }
+}
+
+/* =========================================
+   NAV: CURRENT PAGE + PHONE LAYOUT
+   Current page's tab is shown in red.
+   On phones every tab fits on one row (no sideways scrolling); the
+   two-word tabs ("Recent Work", "Estate Agents") stack onto two lines.
+   ========================================= */
+
+.nav > a[aria-current="page"] {
+  color: var(--header-red);
+}
+
+@media (max-width: 700px) {
+  .nav {
+    justify-content: space-between;
+    padding: 0 10px;
+    overflow: visible;
+  }
+
+  .nav > a,
+  .nav > .areasTrigger,
+  .nav > .mobileAreasLink {
+    min-width: 0;
+    padding: 0 2px;
+    font-size: clamp(10px, 2.7vw, 12.5px);
+  }
+
+  .nav > .mobileAreasLink {
+    gap: 2px;
+  }
+
+  .nav > .mobileAreasLink svg {
+    width: 10px;
+    height: 10px;
+  }
+
+  /* Just wider than one word, so each word sits on its own line. */
+  .nav > a.navStack {
+    max-width: 4em;
+    line-height: 1.15;
+    text-align: center;
+    white-space: normal;
+  }
+}
